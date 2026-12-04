@@ -88,7 +88,7 @@ class SurrogateVecEnv(VecEnv):
         # Meter discharge D and the storage cap follow SumoEnv's rule: the env key
         # wins, else the scenario file's demand block (M14: v3b has D = 1200),
         # else the v2 defaults (1600, unlimited).
-        _demand = {}; _dets = {}
+        _demand = {}; _dets = {}; _scfg = {}
         if cfg.get("sumo_config"):
             try:
                 from utils.config import load_config as _load_cfg
@@ -115,7 +115,8 @@ class SurrogateVecEnv(VecEnv):
         self.obs_clip = None if clip is None else (float(clip[0]), float(clip[1]))
         self.observe_ramp_demand = bool(cfg.get("observe_ramp_demand", True))
         reward_cfg = cfg.get("reward", {}) or {}
-        self.reward_weights = RewardWeights.from_config(reward_cfg)
+        self.num_mainline_lanes = int(_scfg.get("network", {}).get("num_lanes", reward_cfg.get("num_lanes", 1)))
+        self.reward_weights = RewardWeights.from_config({**reward_cfg, "num_lanes": self.num_mainline_lanes})
         self.queue_scale = float(cfg.get("queue_norm_scale", cfg.get("queue_scale", obs_cfg.get("queue_norm", 100.0))))
         self.reward_warmup_s = float(cfg.get("reward_warmup_s", reward_cfg.get("warmup_s", 0.0)))
         self.symmetric_action = bool(cfg.get("symmetric_action", False))
@@ -211,7 +212,7 @@ class SurrogateVecEnv(VecEnv):
             terminal = bool(k[i] + 1 >= self.K)
             self.cum_offered[i] += (float(d_k[i]) + float(r_k[i])) * dt_h
             self.cum_served[i] += float(q_out[i]) * dt_h
-            on_road = float(np.sum(rho[i])) * self.dx_km
+            on_road = float(np.sum(rho[i])) * self.dx_km * self.num_mainline_lanes
             backlog = backlog_estimate(self.cum_offered[i], self.cum_served[i], on_road, float(self.queue[i]))
             terms = compute_reward_terms(rho[i], float(self.queue[i]), float(q_out[i]), self.reward_weights,
                                          q_ref=q_ref_k, terminal=terminal, backlog_veh=backlog, dt_ctrl_s=self.dt_ctrl)
@@ -221,7 +222,7 @@ class SurrogateVecEnv(VecEnv):
                 for m in range(self.M):
                     rho_m = np.clip(rho_members[m, i], *self.density_clip); q_m = float(np.clip(q_members[m, i], *self.outflow_clip))
                     bl_m = backlog_estimate(self.cum_offered[i], self.cum_served[i] - float(q_out[i]) * dt_h + q_m * dt_h,
-                                            float(np.sum(rho_m)) * self.dx_km, float(self.queue[i]))
+                                            float(np.sum(rho_m)) * self.dx_km * self.num_mainline_lanes, float(self.queue[i]))
                     per_member.append(compute_reward_terms(rho_m, float(self.queue[i]), q_m, self.reward_weights, q_ref=q_ref_k,
                                                            terminal=terminal, backlog_veh=bl_m, dt_ctrl_s=self.dt_ctrl)["reward"])
                 raw = float(np.mean(per_member) - self.kappa * np.std(per_member))
@@ -376,6 +377,7 @@ class SurrogateVecEnv(VecEnv):
                             rc[key].append(0.0 if info["reward_warmup_active"] else info[key])
                 for i in range(self.n_envs):
                     arrays = {k: (np.stack(v, axis=1) if k == "density" else np.asarray(v, dtype=np.float32)) for k, v in recs[i].items()}
+                    arrays["num_mainline_lanes"] = self.num_mainline_lanes
                     m = episode_metrics(arrays, self.dt_ctrl, float(self.x_grid[1] - self.x_grid[0]) / 1000.0,
                                         breakdown_density=self.breakdown_density_veh_km)
                     m["profile_index"] = int(prof[i].index); m["profile_set"] = prof[i].set_name

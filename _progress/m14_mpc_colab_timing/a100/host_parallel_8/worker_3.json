@@ -1,0 +1,169 @@
+{
+  "status": "complete",
+  "updated": "2026-10-09T08:34:56.893984+00:00",
+  "hardware": {
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "logical_cpus": 12,
+    "available_cpus": 12,
+    "cgroup_cpu_quota": {
+      "/sys/fs/cgroup/cpu.max": "max 100000"
+    },
+    "gpu_inventory": "NVIDIA A100-SXM4-40GB, 40960 MiB, 580.82.07",
+    "solver_device": "cpu",
+    "torch_cuda_available": true,
+    "python": "3.13.15",
+    "torch": "2.11.0+cu130",
+    "scipy": "1.16.3",
+    "numpy": "2.1.3",
+    "torch_threads": 1,
+    "sumo": "Eclipse SUMO sumo 1.27.1"
+  },
+  "snapshot_provenance": {
+    "split": "val",
+    "profile_index": 17,
+    "source": "m14/runs/study/mpc_remaining_zero_20261009/pilot_s0/projected_adam_remaining_T0_free_val017_s10017/trace.json",
+    "source_sha256": "3946f71a8226825f0a77fcce08918e56f274f624bab08dd3d0b6bc4c3dc2fc18"
+  },
+  "cases_completed": 8,
+  "planned_solves": 8,
+  "results": [
+    {
+      "mode": "fixed_10_updates",
+      "k": 0,
+      "nominal_horizon": 120,
+      "effective_horizon": 120,
+      "representation": "free",
+      "seconds": 8.76992033800002,
+      "external_seconds": 8.804114045000006,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 80.76358795166016,
+      "initial_cost": 98.10456085205078,
+      "u0": 0.0,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 0,
+      "nominal_horizon": 120,
+      "effective_horizon": 120,
+      "representation": "free",
+      "seconds": 1.9622302360000958,
+      "external_seconds": 1.9933461020000323,
+      "iterations": 2,
+      "objective_calls": 3,
+      "best_cost": 98.10456085205078,
+      "initial_cost": 98.10456085205078,
+      "u0": 0.30000001192092896,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 0,
+      "nominal_horizon": 120,
+      "effective_horizon": 120,
+      "representation": "blocks6",
+      "seconds": 8.97355509199997,
+      "external_seconds": 9.012059910000062,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 95.99412536621094,
+      "initial_cost": 98.10456085205078,
+      "u0": 0.32548773288726807,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 0,
+      "nominal_horizon": 120,
+      "effective_horizon": 120,
+      "representation": "blocks6",
+      "seconds": 1.8067815040001278,
+      "external_seconds": 1.824731679000024,
+      "iterations": 2,
+      "objective_calls": 3,
+      "best_cost": 98.10456085205078,
+      "initial_cost": 98.10456085205078,
+      "u0": 0.30000001192092896,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 0,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "free",
+      "seconds": 2.4426403170000413,
+      "external_seconds": 2.449981616000059,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 16.507749557495117,
+      "initial_cost": 20.08085823059082,
+      "u0": 0.0,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 0,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "free",
+      "seconds": 1.227522768999961,
+      "external_seconds": 1.2343665879998298,
+      "iterations": 5,
+      "objective_calls": 6,
+      "best_cost": 16.705781936645508,
+      "initial_cost": 20.08085823059082,
+      "u0": 0.0,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 0,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "blocks6",
+      "seconds": 2.453978870000128,
+      "external_seconds": 2.4615312749999703,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 17.813854217529297,
+      "initial_cost": 20.08085823059082,
+      "u0": 0.20157313346862793,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 0,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "blocks6",
+      "seconds": 1.2394295990000046,
+      "external_seconds": 1.2466564990002098,
+      "iterations": 5,
+      "objective_calls": 6,
+      "best_cost": 17.99777603149414,
+      "initial_cost": 20.08085823059082,
+      "u0": 0.20058481395244598,
+      "termination": [
+        "time_budget"
+      ]
+    }
+  ],
+  "interpretation": "Hardware probe only, not policy evaluation. Fixed-iteration solves measure CPU speed. The unchanged controller intentionally consumes about one second per action; faster hardware mainly allows more updates within that second, so speed alone does not shorten an episode proportionally. GPU inventory is reported but this controller computes on CPU. Software differences can affect timings and actions."
+}

@@ -1,0 +1,17 @@
+# Calibrated physical plant; all PPO/reward/observation settings come from ppo.yaml.
+env:
+  type: surrogate
+  plant_type: ctm
+  ensemble_dir: runs/ctm_baseline/calibration
+  ensemble_mode: mean
+  n_envs: 16
+  device: cpu
+  incremental_branch: true
+  density_clip_max: 143.0
+  outflow_clip_max: 3000.0
+training:
+  total_timesteps: 300000
+  eval_freq: 24000
+  eval_ensemble_mode: mean
+output:
+  run_name: ctm

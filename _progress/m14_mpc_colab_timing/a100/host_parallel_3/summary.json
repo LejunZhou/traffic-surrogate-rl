@@ -1,0 +1,324 @@
+{
+  "status": "complete",
+  "workers": 3,
+  "max_cases": 4,
+  "child_timeout_s": 600.0,
+  "elapsed_s": 26.63814861700007,
+  "benchmark_sha256": "6c7e5e9dd2e39f768e0eb3c6c0e28c7647ae971083578eba5dcff587c145dfe1",
+  "before": {
+    "utc": "2026-10-09T08:33:54.438134+00:00",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "logical_cpus": 12,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "load_average": [
+      0.978515625,
+      0.4560546875,
+      0.2177734375
+    ],
+    "ram": {
+      "MemTotal_bytes": 89629196288,
+      "MemAvailable_bytes": 87514472448,
+      "SwapTotal_bytes": 0,
+      "SwapFree_bytes": 0
+    },
+    "cgroup": {
+      "/sys/fs/cgroup/cpu.max": "max 100000",
+      "/sys/fs/cgroup/cpu.stat": {
+        "usage_usec": 40862873,
+        "user_usec": 32214346,
+        "system_usec": 8648527,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 0,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "/sys/fs/cgroup/cpuset.cpus.effective": "0-11",
+      "/sys/fs/cgroup/memory.max": "max",
+      "/sys/fs/cgroup/memory.current": "3040878592"
+    }
+  },
+  "after": {
+    "utc": "2026-10-09T08:34:21.078202+00:00",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "logical_cpus": 12,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "load_average": [
+      1.5546875,
+      0.63037109375,
+      0.28271484375
+    ],
+    "ram": {
+      "MemTotal_bytes": 89629196288,
+      "MemAvailable_bytes": 87500681216,
+      "SwapTotal_bytes": 0,
+      "SwapFree_bytes": 0
+    },
+    "cgroup": {
+      "/sys/fs/cgroup/cpu.max": "max 100000",
+      "/sys/fs/cgroup/cpu.stat": {
+        "usage_usec": 41194531,
+        "user_usec": 32369487,
+        "system_usec": 8825044,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 0,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "/sys/fs/cgroup/cpuset.cpus.effective": "0-11",
+      "/sys/fs/cgroup/memory.max": "max",
+      "/sys/fs/cgroup/memory.current": "3041021952"
+    }
+  },
+  "cpu_counter_deltas": {
+    "/sys/fs/cgroup/cpu.stat": {
+      "usage_usec": 331658,
+      "user_usec": 155141,
+      "system_usec": 176517,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 0,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "children": [
+    {
+      "worker": 0,
+      "returncode": 0,
+      "elapsed_s": 26.63714274400013,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_3/worker_0.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_3/worker_0.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "logical_cpus": 12,
+        "available_cpus": 12,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "NVIDIA A100-SXM4-40GB, 40960 MiB, 580.82.07",
+        "solver_device": "cpu",
+        "torch_cuda_available": true,
+        "python": "3.13.15",
+        "torch": "2.11.0+cu130",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 1,
+      "returncode": 0,
+      "elapsed_s": 26.130152036000027,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_3/worker_1.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_3/worker_1.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "logical_cpus": 12,
+        "available_cpus": 12,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "NVIDIA A100-SXM4-40GB, 40960 MiB, 580.82.07",
+        "solver_device": "cpu",
+        "torch_cuda_available": true,
+        "python": "3.13.15",
+        "torch": "2.11.0+cu130",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 2,
+      "returncode": 0,
+      "elapsed_s": 25.735177883000006,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_3/worker_2.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_3/worker_2.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "logical_cpus": 12,
+        "available_cpus": 12,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "NVIDIA A100-SXM4-40GB, 40960 MiB, 580.82.07",
+        "solver_device": "cpu",
+        "torch_cuda_available": true,
+        "python": "3.13.15",
+        "torch": "2.11.0+cu130",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    }
+  ],
+  "aggregates": {
+    "H120_blocks6": {
+      "fixed_10_updates_seconds": {
+        "n": 3,
+        "mean": 5.079878927000057,
+        "median": 5.057678627999849,
+        "min": 4.960177927000132,
+        "max": 5.221780226000192
+      },
+      "fixed_10_updates_iterations": {
+        "n": 3,
+        "mean": 10,
+        "median": 10,
+        "min": 10,
+        "max": 10
+      },
+      "one_second_budget_seconds": {
+        "n": 3,
+        "mean": 1.1327631593333838,
+        "median": 1.1190519410001798,
+        "min": 1.1094995720000043,
+        "max": 1.1697379649999675
+      },
+      "one_second_budget_iterations": {
+        "n": 3,
+        "mean": 2,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      }
+    },
+    "H120_free": {
+      "fixed_10_updates_seconds": {
+        "n": 3,
+        "mean": 5.072172097000021,
+        "median": 5.058038548000013,
+        "min": 4.914788822999981,
+        "max": 5.243688920000068
+      },
+      "fixed_10_updates_iterations": {
+        "n": 3,
+        "mean": 10,
+        "median": 10,
+        "min": 10,
+        "max": 10
+      },
+      "one_second_budget_seconds": {
+        "n": 3,
+        "mean": 1.1423902983332634,
+        "median": 1.1478442779998659,
+        "min": 1.1169446009998865,
+        "max": 1.1623820160000378
+      },
+      "one_second_budget_iterations": {
+        "n": 3,
+        "mean": 2,
+        "median": 2,
+        "min": 2,
+        "max": 2
+      }
+    },
+    "H60_blocks6": {
+      "fixed_10_updates_seconds": {
+        "n": 3,
+        "mean": 2.4495531773332004,
+        "median": 2.4376736529998198,
+        "min": 2.4174194089998764,
+        "max": 2.493566469999905
+      },
+      "fixed_10_updates_iterations": {
+        "n": 3,
+        "mean": 10,
+        "median": 10,
+        "min": 10,
+        "max": 10
+      },
+      "one_second_budget_seconds": {
+        "n": 3,
+        "mean": 1.245526164666747,
+        "median": 1.2352582660000735,
+        "min": 1.214575638000042,
+        "max": 1.2867445900001258
+      },
+      "one_second_budget_iterations": {
+        "n": 3,
+        "mean": 5,
+        "median": 5,
+        "min": 5,
+        "max": 5
+      }
+    },
+    "H60_free": {
+      "fixed_10_updates_seconds": {
+        "n": 3,
+        "mean": 2.4726919846666533,
+        "median": 2.4551466819998495,
+        "min": 2.4085834960001193,
+        "max": 2.554345775999991
+      },
+      "fixed_10_updates_iterations": {
+        "n": 3,
+        "mean": 10,
+        "median": 10,
+        "min": 10,
+        "max": 10
+      },
+      "one_second_budget_seconds": {
+        "n": 3,
+        "mean": 1.1851538773333534,
+        "median": 1.2362850350000372,
+        "min": 1.059089677999964,
+        "max": 1.2600869190000594
+      },
+      "one_second_budget_iterations": {
+        "n": 3,
+        "mean": 4.666666666666667,
+        "median": 5,
+        "min": 4,
+        "max": 5
+      }
+    }
+  },
+  "interpretation": "Concurrent host CPU timing only, not SUMO policy evaluation. Each child retains one Torch/BLAS thread and unchanged solver code. Partial results remain identifiable by child status; hardware/software are recorded per child."
+}

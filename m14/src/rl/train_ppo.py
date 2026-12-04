@@ -419,7 +419,7 @@ class CycleDemandCells(gym.Wrapper):
 class LedgerEpisodes(gym.Wrapper):
     """Write one ledger line per finished SUMO episode (purpose direct_ppo /
     finetune / eval_val), with the episode return and the breakdown flag
-    (max detector density > 60 veh/km for >= 5 consecutive minutes)."""
+    (max detector density above the scenario threshold for 10 control steps)."""
 
     def __init__(self, env, study: str, purpose: str, project_root: Path, round_index: int = 0):
         super().__init__(env)
@@ -428,13 +428,18 @@ class LedgerEpisodes(gym.Wrapper):
         self.ledger = Ledger(study, project_root)
         self.purpose = purpose
         self.round_index = int(round_index)
+        self._profile_set, self._profile_index = "grid", -1
+        self._breakdown_density = float(getattr(env.unwrapped, "breakdown_density_veh_km", 60.0))
         self._ret = 0.0; self._jam_run = 0; self._breakdown = False; self._t0 = 0.0; self._policy = "training"
 
     def reset(self, *, seed=None, options=None):
         import time as _time
 
         self._ret, self._jam_run, self._breakdown, self._t0 = 0.0, 0, False, _time.time()
-        return self.env.reset(seed=seed, options=options)
+        obs, info = self.env.reset(seed=seed, options=options)
+        self._profile_set = str(info.get("profile_set", "grid"))
+        self._profile_index = int(info.get("profile_index", -1))
+        return obs, info
 
     def step(self, action):
         import time as _time
@@ -443,12 +448,12 @@ class LedgerEpisodes(gym.Wrapper):
         self._ret += float(reward)
         dens = info.get("density")
         if dens is not None:
-            self._jam_run = self._jam_run + 1 if float(np.max(dens)) > 60.0 else 0
+            self._jam_run = self._jam_run + 1 if float(np.max(dens)) > self._breakdown_density else 0
             if self._jam_run >= 10:
                 self._breakdown = True
         if terminated or truncated:
-            self.ledger.log(self.round_index, self.purpose, str(info.get("profile_set", "grid")),
-                            int(info.get("profile_index", -1)), int(getattr(self.env.unwrapped, "current_sumo_seed", -1)),
+            self.ledger.log(self.round_index, self.purpose, str(info.get("profile_set", self._profile_set)),
+                            int(info.get("profile_index", self._profile_index)), int(getattr(self.env.unwrapped, "current_sumo_seed", -1)),
                             self._policy, self._ret, self._breakdown, _time.time() - self._t0)
         return obs, reward, terminated, truncated, info
 

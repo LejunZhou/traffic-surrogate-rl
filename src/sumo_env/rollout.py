@@ -83,7 +83,7 @@ def episode_metrics(arrays: dict, dt_ctrl_s: float, dx_km: float, breakdown_dens
     density = np.asarray(arrays["density"], dtype=np.float64)
     K = density.shape[1]
     dt_h = dt_ctrl_s / 3600.0
-    veh_on_road = density.sum(axis=0) * dx_km
+    veh_on_road = density.sum(axis=0) * dx_km * int(arrays.get("num_mainline_lanes", 1))
     queue = np.asarray(arrays["ramp_queue"], dtype=np.float64)
     pending = np.asarray(arrays.get("pending_mainline", np.zeros(K)), dtype=np.float64)
     tts_veh_h = float(dt_h * np.sum(veh_on_road + queue + pending))
@@ -178,11 +178,20 @@ def rollout_episode(env, controller, reset_options: dict | None = None, determin
         if terminated or truncated:
             break
     dx_km = float(getattr(env, "x_grid", np.arange(N_x) * 100.0)[1] - getattr(env, "x_grid", np.arange(N_x) * 100.0)[0]) / 1000.0 if N_x > 1 else 0.1
+    arr["num_mainline_lanes"] = np.int32(getattr(env, "num_mainline_lanes", 1))
     metrics = episode_metrics(arr, float(env.dt_ctrl), dx_km,
                               breakdown_density=float(getattr(env, "breakdown_density_veh_km", BREAKDOWN_DENSITY)))
+    if "system_tts_veh_h" in last_info:
+        metrics["detector_tts_veh_h"] = metrics["tts_veh_h"]
+        metrics["tts_veh_h"] = float(last_info["system_tts_veh_h"])
     metrics["wall_s"] = float(time.time() - t0)
     metrics["teleports"] = int(last_info.get("teleports", 0))
     metrics["discarded_mainline"] = int(last_info.get("discarded_mainline", 0))
+    # Preserve the environment's simulation-step queue statistics separately
+    # from max_queue, which is computed from control-interval samples above.
+    for key in ("episode_queue_mean", "episode_queue_max"):
+        if key in last_info:
+            metrics[key] = float(last_info[key])
     for key, vals in extra.items():
         metrics[key + "_mean"] = float(np.mean(vals))
     return {"arrays": arr, "metrics": metrics, "info": last_info, "wall_s": metrics["wall_s"]}
@@ -196,7 +205,11 @@ def rescore_return(arrays: dict, weights, dt_ctrl_s: float = 30.0, warmup_s: flo
     queue (K), demand (K), ramp arrivals (K) and the stored q_ref (K), with
     the conservation backlog and the warm-up mask, exactly as the envs do.
     """
+    from dataclasses import replace
     from rl.reward import backlog_estimate, reward_terms
+
+    if "num_mainline_lanes" in arrays and int(arrays["num_mainline_lanes"]) != weights.num_lanes:
+        weights = replace(weights, num_lanes=int(arrays["num_mainline_lanes"]))
 
     dens = np.asarray(arrays["density"] if density is None else density, dtype=np.float64)
     out = np.asarray(arrays["outflow_vph"] if outflow is None else outflow, dtype=np.float64)
@@ -210,7 +223,7 @@ def rescore_return(arrays: dict, weights, dt_ctrl_s: float = 30.0, warmup_s: flo
     total = 0.0; parts = {"outflow_penalty": 0.0, "queue_penalty": 0.0, "std_penalty": 0.0, "tts_penalty": 0.0, "terminal_penalty": 0.0}
     for k in range(K):
         cum_off += (d[k] + r[k]) * dt_h; cum_srv += max(out[k], 0.0) * dt_h
-        on_road = float(np.sum(np.maximum(dens[:, k], 0.0))) * dx_km
+        on_road = float(np.sum(np.maximum(dens[:, k], 0.0))) * dx_km * weights.num_lanes
         bl = backlog_estimate(cum_off, cum_srv, on_road, queue[k])
         t = reward_terms(np.maximum(dens[:, k], 0.0), float(max(queue[k], 0.0)), float(max(out[k], 0.0)), weights,
                          q_ref=None if q_ref is None else float(q_ref[k]), terminal=(k == K - 1), backlog_veh=bl, dt_ctrl_s=dt_ctrl_s)

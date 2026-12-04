@@ -26,6 +26,9 @@ class GRUBranch(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         h, _ = self.gru(x.transpose(1, 2))
+        return self.readout(h, torch.arange(h.shape[1], device=h.device))
+
+    def readout(self, h: torch.Tensor, steps: torch.Tensor) -> torch.Tensor:
         return self.out(h)
 
 
@@ -105,11 +108,92 @@ class PlantDeepONet(nn.Module):
         return self.trunk(xt.reshape(-1, 2)).reshape(K, Nx, 2 * self.p)
 
 
-def build_plant_model(model_cfg: dict, K: int = 120) -> PlantDeepONet:
+class GRUDirectBranch(GRUBranch):
+    """GRU encoder with an MLP read-out straight to the fixed outputs (no trunk).
+
+    `head_layers` = 0 keeps GRUBranch's single linear read-out.
+    """
+
+    def __init__(self, in_channels: int, hidden: int, layers: int, n_outputs: int,
+                 head_hidden: int = 512, head_layers: int = 3, time_steps: int | None = None) -> None:
+        super().__init__(in_channels, hidden, layers, n_outputs)
+        self.time_steps = time_steps
+        input_dim = hidden + int(time_steps is not None)
+        if head_layers > 0:
+            mods, d = [], input_dim
+            for _ in range(head_layers):
+                mods += [nn.Linear(d, head_hidden), nn.GELU()]
+                d = head_hidden
+            mods.append(nn.Linear(d, n_outputs))
+            self.out = nn.Sequential(*mods)
+        elif time_steps is not None:
+            self.out = nn.Linear(input_dim, n_outputs)
+
+    def readout(self, h: torch.Tensor, steps: torch.Tensor) -> torch.Tensor:
+        if self.time_steps is not None:
+            t = (steps.to(h) / self.time_steps).expand(h.shape[:-1]).unsqueeze(-1)
+            h = torch.cat((h, t), dim=-1)
+        return self.out(h)
+
+
+class PlantGRUDirect(nn.Module):
+    """Non-operator baseline: GRU history encoder -> the Nx detector densities and the exit flow.
+
+    Same inputs, targets, loss and causal read-out as PlantDeepONet, but without the trunk: output j is the
+    prediction at node j of `x_nodes` = (detector positions / L, then the exit 1.0), and a query (x, t) selects
+    its node. The optional clock uses the interval index k/K before the decoder. It exposes PlantDeepONet's interface, with one-hot selectors in place of trunk
+    features, so the trainer, DeepONetEnsemble, the surrogate environment and Surrogate-MPC use it unchanged.
+    """
+
+    def __init__(self, branch: GRUDirectBranch, x_nodes) -> None:
+        super().__init__()
+        self.branch = branch
+        self.register_buffer("x_nodes", torch.as_tensor(_np.asarray(x_nodes, dtype=_np.float32)))
+        self.p = int(self.x_nodes.shape[0])
+        if branch.latent_dim != self.p:
+            raise ValueError("GRU-direct branch outputs must match the number of output nodes")
+
+    def selector(self, x_norm: torch.Tensor) -> torch.Tensor:
+        """x_norm (...,) -> one-hot output node (..., p); queries off the detector/exit grid are an error."""
+        dist = (x_norm.unsqueeze(-1) - self.x_nodes).abs()
+        min_dist, idx = dist.min(-1)
+        if bool((min_dist > 1e-3).any()):
+            raise ValueError("GRU-direct predicts only at the detector stations and the exit")
+        return torch.nn.functional.one_hot(idx, self.p).to(x_norm.dtype)
+
+    def combine(self, b: torch.Tensor, tau: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """b: (B, Nq, p) outputs, tau: (B, Nq, 2p) selectors -> the selected output, for both channels."""
+        v = (b * tau[..., : self.p]).sum(-1)
+        return v, v
+
+    gather_branch = PlantDeepONet.gather_branch
+
+    def forward(self, branch_in: torch.Tensor, query_k: torch.Tensor, query_xt: torch.Tensor):
+        b = self.gather_branch(self.branch(branch_in), query_k)
+        v = (b * self.selector(query_xt[..., 0])).sum(-1)
+        return v, v
+
+    @torch.no_grad()
+    def trunk_table(self, x_norm: torch.Tensor, t_norm: torch.Tensor) -> torch.Tensor:
+        """Selectors for a grid: (K, Nx, 2p), the same at every time."""
+        sel = self.selector(x_norm.to(self.x_nodes.device))
+        return torch.cat([sel, sel], -1).unsqueeze(0).expand(t_norm.shape[0], -1, -1).clone()
+
+
+def build_plant_model(model_cfg: dict, K: int = 120, geometry: dict | None = None) -> PlantDeepONet:
     bcfg = dict(model_cfg.get("branch", {}))
     tcfg = dict(model_cfg.get("trunk", {}))
     p = int(bcfg.get("latent_dim", tcfg.get("latent_dim", 256)))
     btype = str(bcfg.get("type", "gru"))
+    if btype == "gru_direct":
+        geometry = geometry or {}
+        x_grid = _np.asarray(geometry.get("x_grid_m", (_np.arange(19) + 1) * 100.0), dtype=_np.float64)
+        x_nodes = _np.append(x_grid / float(geometry.get("highway_length_m", 2000.0)), 1.0)
+        head = dict(model_cfg.get("head", {}))
+        branch = GRUDirectBranch(int(bcfg.get("in_channels", 2)), int(bcfg.get("hidden", 128)), int(bcfg.get("layers", 2)),
+                                 len(x_nodes), int(head.get("hidden_dim", 512)), int(head.get("layers", 3)),
+                                 time_steps=K if head.get("include_time", False) else None)
+        return PlantGRUDirect(branch, x_nodes)
     if btype != "gru":
         raise ValueError(f"M14 supports the causal GRU branch, got {btype!r}")
     branch = GRUBranch(int(bcfg.get("in_channels", 2)), int(bcfg.get("hidden", 128)), int(bcfg.get("layers", 2)), p)
@@ -122,22 +206,29 @@ class PlantNormalisation:
     """Scales shared by the dataset, trainer, environment and evaluation."""
 
     def __init__(self, density_mean: float, density_std: float, demand_scale: float = 2500.0,
-                 inflow_scale: float = 1600.0, flow_scale: float = 2500.0, initial_state: dict | None = None) -> None:
+                 inflow_scale: float = 1600.0, flow_scale: float = 2500.0,
+                 outflow_clip_max: float = 3000.0, *, initial_state: dict | None = None) -> None:
         self.density_mean = float(density_mean)
         self.density_std = max(float(density_std), 1e-6)
         self.demand_scale = float(demand_scale)
         self.inflow_scale = float(inflow_scale)
         self.flow_scale = float(flow_scale)
         self.initial_state = dict(initial_state or {})
+        self.outflow_clip_max = float(outflow_clip_max)
 
     def to_dict(self) -> dict:
-        return {"mean_density": self.density_mean, "std_density": self.density_std,
-                "demand_scale": self.demand_scale, "inflow_scale": self.inflow_scale, "flow_scale": self.flow_scale, "initial_state": self.initial_state}
+        data = {"mean_density": self.density_mean, "std_density": self.density_std,
+                "demand_scale": self.demand_scale, "inflow_scale": self.inflow_scale,
+                "flow_scale": self.flow_scale, "initial_state": self.initial_state}
+        if self.outflow_clip_max != 3000.0:
+            data["outflow_clip_max"] = self.outflow_clip_max
+        return data
 
     @classmethod
     def from_dict(cls, d: dict) -> "PlantNormalisation":
         return cls(d["mean_density"], d["std_density"], d.get("demand_scale", 2500.0),
-                   d.get("inflow_scale", 1600.0), d.get("flow_scale", 2500.0), d.get("initial_state"))
+                   d.get("inflow_scale", 1600.0), d.get("flow_scale", 2500.0),
+                   d.get("outflow_clip_max", 3000.0), initial_state=d.get("initial_state"))
 
     def branch_input(self, mainline_vph, ramp_inflow_vph) -> _np.ndarray:
         return _np.stack([_np.asarray(mainline_vph, dtype=_np.float32) / self.demand_scale,
@@ -154,7 +245,11 @@ def load_plant_checkpoint(path: str | _Path, device: str = "cpu") -> tuple[Plant
     ckpt = torch.load(str(path), map_location=device, weights_only=False)
     cfg = ckpt["config"]
     K = int(cfg.get("data", {}).get("K", 120))
-    model = build_plant_model(cfg["model"], K=K)
+    if cfg["model"].get("family") in {"mlp", "fno", "ctm_residual", "ctm_calibrated"}:
+        from surrogate.dynamics import make_model
+        model = make_model(cfg)
+    else:
+        model = build_plant_model(cfg["model"], K=K, geometry=cfg.get("data", {}).get("geometry"))
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
     return model, ckpt, PlantNormalisation.from_dict(ckpt["normalization"])
@@ -222,6 +317,12 @@ class DeepONetEnsemble:
             paths = [paths[i] for i in members]
         if not paths:
             raise FileNotFoundError(f"no ensemble members under {d}")
+        model_cfg = manifest.get("model")
+        if model_cfg is None:
+            model_cfg = torch.load(paths[0], map_location="cpu", weights_only=False)["config"]["model"]
+        if model_cfg.get("family") in {"mlp", "fno", "ctm_residual", "ctm_calibrated"}:
+            from surrogate.dynamics import DynamicsEnsemble
+            return DynamicsEnsemble.load(paths, manifest, device)
         models, norm, cfg = [], None, None
         for p in paths:
             m, ckpt, n = load_plant_checkpoint(p, device)
@@ -290,7 +391,8 @@ class DeepONetEnsemble:
             out, h = branch.gru(x_t, cache.h[m][:, idx].contiguous())
             cache.h[m][:, idx] = h
             cache.steps[m, rows] = k[rows] + 1
-            rho[rows], q[rows] = self._read_out(m, branch.out(out[:, 0]), torch.from_numpy(k[rows]).to(self.device))
+            steps = torch.from_numpy(k[rows]).to(self.device)
+            rho[rows], q[rows] = self._read_out(m, branch.readout(out[:, 0], steps), steps)
         return rho, q
 
     @torch.no_grad()

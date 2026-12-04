@@ -21,7 +21,9 @@ environment, a data-aggregation loop and a SUMO-episode ledger.
 > `python run.py seeds --new-seeds 1 2` for policy seeds 1–2; Colab: `colab/m14_ramp60.ipynb`,
 > `colab/m14_seeds.ipynb`; status: `_progress/m14_ramp60_colab_progress.md`). The repository-root
 > pipeline below (`src/`, `configs/`, `scripts/run_v3b_study.sh`) is the earlier milestone code: its
-> "v3b" study is the original 120 km/h-ramp run, and M15 (three-lane v4) is on hold.
+> "v3b" study is the original 120 km/h-ramp run. The original three-lane M15 v4 stopped after its
+> pilot. A busier-ramp M15 follow-up compared six PPO training plants on new demand profiles.
+> [Three-lane results and experiment record](_progress/m15_busy_surrogate_baselines_progress.md)
 
 ## Setup
 

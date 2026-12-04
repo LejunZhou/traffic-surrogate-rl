@@ -38,7 +38,7 @@ _ALLOWED_KEYS = {
     "drain_allowance",
     "form",
     "tts_scale",
-    "dx_km",
+    "dx_km", "num_lanes",
 }
 
 
@@ -61,7 +61,11 @@ class RewardWeights:
     tts_scale: float = 1.0               # tts form: reward = -(N + Q + P) dt/3600 / tts_scale
     dx_km: float = 0.1                   # detector spacing used for N = sum(rho) dx
 
+    num_lanes: int = 1
+
     def __post_init__(self) -> None:
+        if self.num_lanes < 1:
+            raise ValueError("num_lanes must be positive")
         if self.form not in ("three_term", "tts"):
             raise ValueError(f"reward form must be 'three_term' or 'tts', got {self.form!r}")
         if self.tts_scale <= 0.0 or self.dx_km <= 0.0:
@@ -114,6 +118,7 @@ class RewardWeights:
             drain_allowance=bool(cfg.get("drain_allowance", cls.drain_allowance)),
             form=str(cfg.get("form", cls.form)),
             tts_scale=float(cfg.get("tts_scale", cls.tts_scale)),
+            num_lanes=int(cfg.get("num_lanes", cls.num_lanes)),
             dx_km=float(cfg.get("dx_km", cls.dx_km)),
         )
 
@@ -233,7 +238,7 @@ def reward_terms(
     std_penalty = w.gamma * std_density / w.sigma_ref
     terminal_penalty = w.terminal_queue_weight * q_scaled * q_scaled if terminal else 0.0
     # tts form components (veh h per step)
-    on_road = float(np.sum(density_arr)) * w.dx_km
+    on_road = float(np.sum(density_arr)) * w.dx_km * w.num_lanes
     backlog = max(float(backlog_veh), 0.0)
     dt_h = float(dt_ctrl_s) / 3600.0
     tts_step = (on_road + queue + backlog) * dt_h

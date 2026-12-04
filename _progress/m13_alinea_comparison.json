@@ -1,0 +1,218 @@
+{
+  "policy": "/Users/lejunzhou/Desktop/traffic-surrogate-rl/runs/aggregation/m13_mix2_s0/selected_r4.zip",
+  "round": 4,
+  "selection": "Round selected by SUMO validation return, not test results",
+  "plain_alinea": "alinea:ki=20,rho=26,det=13",
+  "pi_alinea": "pialinea:kp=4,ki=20,rho=26,det=13",
+  "bootstrap": {
+    "unit": "paired demand profile, averaging its 3 SUMO seeds",
+    "replicates": 40000,
+    "seed": 0,
+    "interval": "95% percentile"
+  },
+  "reduction_formula": "100 * (baseline_mean_TTS - PPO_mean_TTS) / baseline_mean_TTS",
+  "scope": "M13 scenario v2; one policy training run; no across-training-seed inference",
+  "evaluation_inputs": {
+    "configs/sumo/scenario_v2.yaml": "609ec54ade3a05e2015989daf98e43ca20063df9880d25b55b6c3ae1e545cc50",
+    "runs/aggregation/m13_mix2_s0/ppo_r4/config.yaml": "358d12efa4616347ea6311777c816799e23e689428fa7550862be141a9cd706f",
+    "runs/surrogate/plant_v2_r0s240_mix2/manifest.json": "85909aff743c3b1dfa8323cfd5cf53624cfe8af4cf002774743c026e90b66d98",
+    "scripts/eval_policy_profiles_sumo.py": "d77961f59c34020d0b6b6e66e16b03145a3bee1b46c25e8ff3872e768fd011c9",
+    "src/sumo_env/rollout.py": "e9cb6efab069734c3c3b0aab9b123295301ae31303fb7d40e243191974fdefb8"
+  },
+  "splits": {
+    "test": {
+      "policy_source": {
+        "path": "runs/study/m13/eval/A1_aggregation__N0_240__mix2_r4_test.jsonl",
+        "sha256": "c7a3873cd6b1aa2837733bbab1127eef385cb7d0c71d23b9b3199d828da10fe5",
+        "profile_file_sha256": "5bd3a5adcddc97851424f4ba150c240d5fd008e06ed5871c5aa0b453aa7690e6"
+      },
+      "comparisons": {
+        "ALINEA": {
+          "baseline_source": {
+            "path": "runs/eval/m13_alinea_comparison/alinea_test.jsonl",
+            "sha256": "fa9cac3e1216b96da742a59c06ee9b081171bec0eb1f09f3be20bac5b85ce7cb",
+            "profile_file_sha256": "5bd3a5adcddc97851424f4ba150c240d5fd008e06ed5871c5aa0b453aa7690e6"
+          },
+          "n_pairs": 90,
+          "n_profiles": 30,
+          "mean_metrics": {
+            "tts_veh_h": {
+              "ppo": 58.74641579636268,
+              "baseline": 56.20586909536465
+            },
+            "return": {
+              "ppo": -66.65516917771764,
+              "baseline": -61.67194342414538
+            },
+            "final_queue": {
+              "ppo": 49.53333333333333,
+              "baseline": 31.91111111111111
+            },
+            "max_queue": {
+              "ppo": 59.111111111111114,
+              "baseline": 66.23333333333333
+            },
+            "served_veh": {
+              "ppo": 1996.5222222222221,
+              "baseline": 2029.4
+            },
+            "breakdown": {
+              "ppo": 0.0,
+              "baseline": 0.06666666666666667
+            }
+          },
+          "tts_reduction_percent": -4.520073689613264,
+          "tts_reduction_percent_ci95": [
+            -11.990696733975593,
+            3.579698411344545
+          ],
+          "ppo_minus_baseline_tts_ci95": [
+            -1.7201415419540975,
+            8.021767291690212
+          ]
+        },
+        "PI-ALINEA": {
+          "baseline_source": {
+            "path": "runs/study/demo/eval/alinea_test.jsonl",
+            "sha256": "44a60427dc5f4b3738deda616491a5a018062342ecbe9adde34c8fa4c453c83b",
+            "profile_file_sha256": "5bd3a5adcddc97851424f4ba150c240d5fd008e06ed5871c5aa0b453aa7690e6"
+          },
+          "n_pairs": 90,
+          "n_profiles": 30,
+          "mean_metrics": {
+            "tts_veh_h": {
+              "ppo": 58.74641579636268,
+              "baseline": 55.202693893520355
+            },
+            "return": {
+              "ppo": -66.65516917771764,
+              "baseline": -60.576331578029524
+            },
+            "final_queue": {
+              "ppo": 49.53333333333333,
+              "baseline": 29.9
+            },
+            "max_queue": {
+              "ppo": 59.111111111111114,
+              "baseline": 63.58888888888889
+            },
+            "served_veh": {
+              "ppo": 1996.5222222222221,
+              "baseline": 2031.1222222222223
+            },
+            "breakdown": {
+              "ppo": 0.0,
+              "baseline": 0.022222222222222223
+            }
+          },
+          "tts_reduction_percent": -6.41947277007488,
+          "tts_reduction_percent_ci95": [
+            -14.382750312014773,
+            2.036464444027575
+          ],
+          "ppo_minus_baseline_tts_ci95": [
+            -0.981883231203847,
+            9.366557545206891
+          ]
+        }
+      }
+    },
+    "ood": {
+      "policy_source": {
+        "path": "runs/study/m13/eval/A1_aggregation__N0_240__mix2_r4_ood.jsonl",
+        "sha256": "eaff96184d7d0701d5105f8543243e4c2e68b35f99a3430172ae95117db23d17",
+        "profile_file_sha256": "39654db809e69d672c9c16bc3ff16444665cebeab42413900247e5b59ec72e29"
+      },
+      "comparisons": {
+        "ALINEA": {
+          "baseline_source": {
+            "path": "runs/eval/m13_alinea_comparison/alinea_ood.jsonl",
+            "sha256": "d473b2412a9ced44f8d4a210e2dd6ed25338608d20889f2740f1de2329080bd4",
+            "profile_file_sha256": "39654db809e69d672c9c16bc3ff16444665cebeab42413900247e5b59ec72e29"
+          },
+          "n_pairs": 36,
+          "n_profiles": 12,
+          "mean_metrics": {
+            "tts_veh_h": {
+              "ppo": 67.88627624318968,
+              "baseline": 67.30396662677879
+            },
+            "return": {
+              "ppo": -76.75970935117867,
+              "baseline": -72.74304040811128
+            },
+            "final_queue": {
+              "ppo": 56.861111111111114,
+              "baseline": 34.72222222222222
+            },
+            "max_queue": {
+              "ppo": 72.86111111111111,
+              "baseline": 88.38888888888889
+            },
+            "served_veh": {
+              "ppo": 1942.9166666666667,
+              "baseline": 1983.1666666666667
+            },
+            "breakdown": {
+              "ppo": 0.0,
+              "baseline": 0.0
+            }
+          },
+          "tts_reduction_percent": -0.8651936068493288,
+          "tts_reduction_percent_ci95": [
+            -7.252240477828188,
+            6.727744143641025
+          ],
+          "ppo_minus_baseline_tts_ci95": [
+            -3.7848522916747234,
+            5.91730209407433
+          ]
+        },
+        "PI-ALINEA": {
+          "baseline_source": {
+            "path": "runs/study/demo/eval/alinea_ood.jsonl",
+            "sha256": "882242790236dda337814b8a993d81c43770c65513f581440533319393b35c7e",
+            "profile_file_sha256": "39654db809e69d672c9c16bc3ff16444665cebeab42413900247e5b59ec72e29"
+          },
+          "n_pairs": 36,
+          "n_profiles": 12,
+          "mean_metrics": {
+            "tts_veh_h": {
+              "ppo": 67.88627624318968,
+              "baseline": 66.22140619475532
+            },
+            "return": {
+              "ppo": -76.75970935117867,
+              "baseline": -71.57756057133277
+            },
+            "final_queue": {
+              "ppo": 56.861111111111114,
+              "baseline": 35.55555555555556
+            },
+            "max_queue": {
+              "ppo": 72.86111111111111,
+              "baseline": 85.86111111111111
+            },
+            "served_veh": {
+              "ppo": 1942.9166666666667,
+              "baseline": 1982.2777777777778
+            },
+            "breakdown": {
+              "ppo": 0.0,
+              "baseline": 0.0
+            }
+          },
+          "tts_reduction_percent": -2.514096489491697,
+          "tts_reduction_percent_ci95": [
+            -7.853332339262402,
+            4.11678688798511
+          ],
+          "ppo_minus_baseline_tts_ci95": [
+            -2.2053260209293617,
+            6.534626713122152
+          ]
+        }
+      }
+    }
+  }
+}

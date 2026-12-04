@@ -23,7 +23,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from surrogate.datasets import PlantRolloutDataset, plant_collate
-from surrogate.deeponet import PlantNormalisation, build_plant_model
+from surrogate.deeponet import PlantGRUDirect, PlantNormalisation, build_plant_model
 from utils.config import load_config
 
 
@@ -50,11 +50,36 @@ def geometry_from_sumo_config(sumo_cfg: dict) -> dict:
             "ramp_position_m": float(sumo_cfg["network"]["ramp_position_m"])}
 
 
+def predict_training_targets(model, batch, device):
+    x = batch["branch"].to(device)
+    k = batch["query_k"].to(device)
+    xt = batch["query_xt"].to(device)
+    if isinstance(model, PlantGRUDirect):
+        # The dense decoder already returns every station and the boundary flow.
+        # Run the recurrent encoder once for both terms of the same loss.
+        field = model.branch(x)
+        stations = model.selector(xt[..., 0]).argmax(-1)
+        rows = torch.arange(x.shape[0], device=device).unsqueeze(1)
+        return field[rows, k, stations], field[rows, batch["exit_k"].to(device), -1]
+    if hasattr(model, "_fit_grid"):
+        grid_x, grid_t, grid_xt = model._fit_grid
+        node = torch.searchsorted(grid_x, xt[..., 0].contiguous())
+        tau = model.trunk(grid_xt)
+        branch = model.branch(x)
+        rows = torch.arange(len(x), device=device)[:, None]
+        rho = (branch[rows, k] * tau[k,node,:model.p]).sum(-1) * model.scale + model.bias_rho
+        ek = batch["exit_k"].to(device)
+        q = (branch[rows, ek] * tau[ek,-1,model.p:]).sum(-1) * model.scale + model.bias_q
+        return rho,q
+    rho, _ = model(x, k, xt)
+    _, q = model(x, batch["exit_k"].to(device), batch["exit_xt"].to(device))
+    return rho, q
+
+
 def plant_loss(model, batch, outflow_weight: float, device):
-    rho_hat, _ = model(batch["branch"].to(device), batch["query_k"].to(device), batch["query_xt"].to(device))
+    rho_hat, q_hat = predict_training_targets(model, batch, device)
     w = batch["weight_rho"].to(device)
     loss_rho = (w * (rho_hat - batch["target_rho"].to(device)) ** 2).sum() / w.sum()
-    _, q_hat = model(batch["branch"].to(device), batch["exit_k"].to(device), batch["exit_xt"].to(device))
     m = batch["mask_q"].to(device)
     loss_q = (m * (q_hat - batch["target_q"].to(device)) ** 2).sum() / m.sum().clamp_min(1.0)
     return loss_rho + outflow_weight * loss_q, float(loss_rho.detach()), float(loss_q.detach())
@@ -65,14 +90,38 @@ def evaluate_full_grid(model, dataset: PlantRolloutDataset, norm: PlantNormalisa
     """Relative L2 of density and exit flow on the full grid (physical units), per rollout mean."""
     model.eval()
     files = files or dataset.unique_files
+    if hasattr(model, "_fit_grid"):
+        grid_x, grid_t, _ = model._fit_grid
+        is_direct = isinstance(model, PlantGRUDirect)
+        if not is_direct:
+            tau = model.trunk_table(grid_x, grid_t)
+        rr, qq, mse, sumerr = [], [], [], []
+        for start in range(0,len(files),32):
+            samples = [dataset.samples[f] for f in files[start:start+32]]
+            x = torch.as_tensor(np.stack([s["branch"] for s in samples]), device=device)
+            branch = model.branch(x)
+            if is_direct:
+                r, q = branch[:,:,:-1], branch[:,:,-1]
+            else:
+                r = torch.einsum("bkp,kxp->bkx",branch,tau[:,:-1,:model.p])*model.scale + model.bias_rho
+                q = (branch*tau[:,-1,model.p:]).sum(-1)*model.scale + model.bias_q
+            r = np.maximum(norm.z_to_density(r.cpu().numpy().transpose(0,2,1)),0)
+            q = np.maximum(q.cpu().numpy()*norm.flow_scale,0)
+            truth=np.stack([s["density"] for s in samples]); flow=np.stack([s["outflow"] for s in samples])
+            rr.extend(np.linalg.norm(r-truth,axis=(1,2))/np.maximum(np.linalg.norm(truth,axis=(1,2)),1e-6))
+            qq.extend(np.linalg.norm(q-flow,axis=1)/np.maximum(np.linalg.norm(flow,axis=1),1e-6))
+            mse.extend(np.mean((r-truth)**2,axis=(1,2)))
+            sumerr.extend(abs((q-flow).sum(1))/np.maximum(abs(flow.sum(1)),1e-6))
+        model.train()
+        return {k:float(v) for k,v in zip(("val_rel_l2_density","val_rel_l2_flow","val_mse_density","val_outflow_sum_err","val_rel_l2"),
+                    (np.mean(rr),np.mean(qq),np.mean(mse),np.mean(sumerr),np.mean(rr)+np.mean(qq)))}
     rel_rho, rel_q, mse_rho, abs_q_sum = [], [], [], []
     for fn in files:
         g = dataset.full_grid(fn)
         s = dataset.samples[fn]
-        rho_hat, _ = model(g["branch"].to(device), g["query_k"].to(device), g["query_xt"].to(device))
+        rho_hat, q_hat = predict_training_targets(model, g, device)
         rho_hat = norm.z_to_density(rho_hat.cpu().numpy().reshape(dataset.Nx, dataset.K))
         rho_hat = np.maximum(rho_hat, 0.0)
-        _, q_hat = model(g["branch"].to(device), g["exit_k"].to(device), g["exit_xt"].to(device))
         q_hat = np.maximum(q_hat.cpu().numpy().reshape(-1) * norm.flow_scale, 0.0)
         true = s["density"]; q_true = s["outflow"]
         rel_rho.append(np.linalg.norm(rho_hat - true) / max(np.linalg.norm(true), 1e-6))
@@ -122,7 +171,8 @@ def train_member(config: dict, member: int, bootstrap_seed: int | None, out_dir:
     else:
         md = split["metadata"]
         norm = PlantNormalisation(md["mean_density"], md["std_density"], float(n_cfg.get("mainline_demand", 2500.0)),
-                                  float(n_cfg.get("ramp_inflow", 1600.0)), float(n_cfg.get("flow", 2500.0)), md.get("initial_state"))
+                                  float(n_cfg.get("ramp_inflow", 1600.0)), float(n_cfg.get("flow", 2500.0)),
+                                  float(n_cfg.get("outflow_clip_max", 3000.0)), initial_state=md.get("initial_state"))
 
     expected_warmup = float(sumo_cfg["simulation"].get("warmup_s", 0.0))
     expected_u = float(sumo_cfg["simulation"].get("warmup_ramp_control", 0.5))
@@ -159,6 +209,10 @@ def train_member(config: dict, member: int, bootstrap_seed: int | None, out_dir:
     else:
         train_files = base_files
     val_files = list(split["val"])
+    if cfg["model"].get("family") in {"mlp", "fno", "ctm_residual", "ctm_calibrated"}:
+        from surrogate.train_dynamics import train
+        return train(cfg, norm, member, seed, bootstrap_seed, Path(out_dir), store_dir, train_files, val_files,
+                     ckpt, finetune, epochs_override)
     band = data_cfg.get("band", {})
     ds_kwargs = dict(norm=norm, mode=str(data_cfg.get("mode", "causal")),
                      band_rho_min=float(band.get("rho_min", 40.0)), band_x_max_m=float(band.get("x_max_m", 1400.0)),
@@ -169,7 +223,16 @@ def train_member(config: dict, member: int, bootstrap_seed: int | None, out_dir:
     loader = DataLoader(train_ds, batch_size=int(train_cfg.get("batch_size", 16)), shuffle=True, collate_fn=plant_collate,
                         num_workers=0, drop_last=False)
 
-    model = build_plant_model(cfg["model"], K=K).to(device)
+    model = build_plant_model(cfg["model"], K=K, geometry=geometry).to(device)
+    if train_cfg.get("shared_grid", False):
+        sample = next(iter(train_ds.samples.values()))
+        if any(not np.array_equal(s["x_norm"],sample["x_norm"]) or not np.array_equal(s["t_norm"],sample["t_norm"])
+               for ds in (train_ds,val_ds) for s in ds.samples.values()):
+            raise ValueError("shared_grid requires identical space-time detector coordinates")
+        gx = torch.as_tensor(np.append(sample["x_norm"],np.float32(1.)), device=device)
+        gt = torch.as_tensor(sample["t_norm"],device=device)
+        tt,xx = torch.meshgrid(gt,gx,indexing="ij")
+        model._fit_grid = gx,gt,torch.stack((xx,tt),dim=-1)
     if ckpt is not None:
         model.load_state_dict(ckpt["model_state_dict"])
     ft = cfg.get("finetune", {})

@@ -143,7 +143,8 @@ class SurrogateMPC:
                 if gru is not None:
                     x_future = torch.stack([d_t[k:k + H], q_r / self.norm.inflow_scale]).T.unsqueeze(0)   # (1, H, 2)
                     out, _ = gru(x_future, h0)
-                    b = model.branch.out(out)[0]                                   # (H, p)
+                    steps = torch.arange(k, k + H, device=out.device)
+                    b = model.branch.readout(out, steps)[0]                                   # (H, p)
                 else:
                     branch = torch.stack([d_t, q_channel]).unsqueeze(0)           # (1, 2, K)
                     b_all = model.branch(branch)[0]                                # (K, p) or (1, p)

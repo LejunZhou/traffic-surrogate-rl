@@ -16,6 +16,8 @@ dependencies = [
 sumo = ["eclipse-sumo==1.27.1", "traci==1.27.1", "sumolib==1.27.1"]
 dev = ["pytest>=7"]
 tracking = ["wandb"]
+hybrid = ["numba>=0.60"]
+m15 = ["numba>=0.60", "libsumo==1.27.1", "eclipse-sumo==1.27.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

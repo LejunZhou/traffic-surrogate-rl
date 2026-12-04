@@ -43,28 +43,29 @@ def density_from_loops(
     sum_count: np.ndarray, sum_speed: np.ndarray, speed_count: np.ndarray,
     sum_occ_per_lane: list[np.ndarray], n_substeps: int, step_len: float,
     method: str, vehicle_length_m: float, effective_length_m: float, jam_density: float,
-    merge_station_lanes: str = "mean",
+    merge_station_lanes: str = "mean", num_mainline_lanes: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Aggregate one control interval of E1 readings into (density, speed, flow).
 
     sum_count / sum_speed / speed_count are summed over lanes and sub-steps;
     sum_occ_per_lane[j] holds the per-lane occupancy sums (%) at position j.
-    merge_station_lanes (occupancy method, stations with more than one loop, i.e.
-    the merge station on the acceleration edge where lane 0 is the ramp lane):
-      "mean"      lane-averaged density (v2/v3 stores)
-      "mainline"  density of the through lane(s) only, lane 0 dropped (v3b)
+    With "mainline", exclude the extra acceleration lane at the merge.
+    Live simulations supply the road lane count. For standalone readings
+    covering the corridor, ordinary stations identify the through-lane count.
     """
     if merge_station_lanes not in ("mean", "mainline"):
         raise ValueError(f"unknown merge_station_lanes {merge_station_lanes!r} (expected 'mean' or 'mainline')")
     flow_vph = sum_count / (n_substeps * step_len) * 3600.0
     mean_speed_mps = np.where(speed_count > 0, sum_speed / np.maximum(speed_count, 1), 0.0)
     mean_speed_kmph = mean_speed_mps * 3.6
+    if num_mainline_lanes is None:
+        num_mainline_lanes = min((len(station) for station in sum_occ_per_lane), default=1)
     if method == "occupancy":
         dens = np.zeros(len(sum_occ_per_lane), dtype=np.float64)
         for j, occ_lanes in enumerate(sum_occ_per_lane):
             occ_frac = np.asarray(occ_lanes, dtype=np.float64) / (n_substeps * 100.0)
             per_lane = np.minimum(occ_frac * (1000.0 / effective_length_m), jam_density)
-            if merge_station_lanes == "mainline" and per_lane.shape[0] > 1:
+            if merge_station_lanes == "mainline" and per_lane.size == num_mainline_lanes + 1:
                 per_lane = per_lane[1:]          # lane 0 is the ramp / acceleration lane
             dens[j] = float(np.mean(per_lane))
         density = dens
@@ -72,7 +73,7 @@ def density_from_loops(
         sum_occ = np.asarray([float(np.sum(o)) for o in sum_occ_per_lane], dtype=np.float64)
         mean_occ_frac = sum_occ / (n_substeps * 100.0)
         density_occ = mean_occ_frac * (1000.0 / vehicle_length_m)
-        density = np.where(mean_speed_kmph > 5.0, flow_vph / np.maximum(mean_speed_kmph, 1e-6), density_occ)
+        density = np.where(mean_speed_kmph > 5.0, flow_vph / np.maximum(mean_speed_kmph, 1e-6), density_occ) / num_mainline_lanes
     else:
         raise ValueError(f"unknown density_method {method!r} (expected 'qv' or 'occupancy')")
     return density.astype(np.float32), mean_speed_kmph.astype(np.float32), flow_vph.astype(np.float32)
@@ -87,6 +88,9 @@ class SumoEnv(gym.Env):
     # be alive in one process (e.g. the PPO training env plus an EvalCallback
     # env). Every TraCI-touching method switches to its own label first.
     _instance_counter: int = 0
+
+    num_mainline_lanes = 1
+    count_system_tts = False
 
     def __init__(self, config: dict) -> None:
         """
@@ -105,6 +109,8 @@ class SumoEnv(gym.Env):
         det_cfg = self.sumo_config["detectors"]
         demand_cfg = self.sumo_config["demand"]
 
+        self.num_mainline_lanes = int(self.sumo_config["network"].get("num_lanes", 1))
+        self.count_system_tts = bool(self.env_config.get("count_system_tts", False))
         self.step_len = float(sim_cfg["step_length_s"])
         self.dt_ctrl = int(sim_cfg["dt_ctrl_s"])
         self.dt_ctrl_steps = int(round(self.dt_ctrl / self.step_len))
@@ -241,7 +247,7 @@ class SumoEnv(gym.Env):
         self.density_mean = float(self.env_config.get("density_mean", 0.0))
         self.density_std = max(float(self.env_config.get("density_std", 1.0)), 1e-6)
         reward_cfg = self.env_config.get("reward", {}) or {}
-        self.reward_weights = RewardWeights.from_config(reward_cfg)
+        self.reward_weights = RewardWeights.from_config({**reward_cfg, "num_lanes": self.num_mainline_lanes})
         queue_cfg = self.env_config.get("queue", {}) or {}
         self.queue_scale = float(
             self.env_config.get(
@@ -444,6 +450,7 @@ class SumoEnv(gym.Env):
         self._queue_override_steps = 0
         self._queue_cap_exceeded_steps = 0
         self._arrived_vehicles = 0
+        self._system_vehicle_seconds = 0.0
         self._queue_samples = []
         self._physical_ramp_samples = []
         self._cum_offered = 0.0
@@ -467,6 +474,7 @@ class SumoEnv(gym.Env):
         self._ramp_arrival_accumulator = self._ramp_release_accumulator = 0.0
         self._insert_attempts = self._insert_success = self._insert_rejected = 0
         self._teleports = self._arrived_vehicles = 0
+        self._system_vehicle_seconds = 0.0
         self._queue_samples = []; self._physical_ramp_samples = []
         self._reset_insertion_bookkeeping()
         self._prev_pending = set(traci.simulation.getPendingVehicles())
@@ -545,7 +553,7 @@ class SumoEnv(gym.Env):
         dt_h = self.dt_ctrl / 3600.0
         self._cum_offered += (d_k + r_k) * dt_h
         self._cum_served += outflow_vph * dt_h
-        on_road = float(np.sum(density)) * self.dx_km
+        on_road = float(np.sum(density)) * self.dx_km * self.num_mainline_lanes
         queue_end = float(self._virtual_queue_length)
         # reward charges the end-of-interval queue Q_{k+1}, as SurrogateVecEnv does
         # (the interval average stays in info as interval_queue_mean)
@@ -789,6 +797,8 @@ class SumoEnv(gym.Env):
             # Queue sample taken after the step so that a vehicle released and
             # inserted in the same step is counted out of the queue, exactly as
             # before the departure-based accounting.
+            if self.count_system_tts:
+                self._system_vehicle_seconds += self.step_len * (traci.vehicle.getIDCount() + self._virtual_queue_length + n_pending_main)
             self._queue_samples.append(float(self._virtual_queue_length))
             interval_queue.append(float(self._virtual_queue_length))
 
@@ -813,6 +823,7 @@ class SumoEnv(gym.Env):
             self.dt_ctrl_steps, self.step_len, self.density_method,
             self.vehicle_length_m, self.occupancy_effective_length_m, self.jam_density_veh_km,
             merge_station_lanes=self.merge_station_lanes,
+            num_mainline_lanes=self.num_mainline_lanes,
         )
         # diagnostic (M15 merge-observation test): per-lane occupancy density of the last interval
         self.last_per_lane_density = [
@@ -842,6 +853,7 @@ class SumoEnv(gym.Env):
             "queue_after": float(self._virtual_queue_length),
             "interval_queue_mean": float(np.mean(interval_queue)) if interval_queue else 0.0,
             "interval_queue_max": float(max(interval_queue)) if interval_queue else 0.0,
+            **({"system_tts_veh_h": self._system_vehicle_seconds / 3600.0} if self.count_system_tts else {}),
             "episode_queue_mean": float(np.mean(self._queue_samples)) if self._queue_samples else 0.0,
             "episode_queue_max": float(max(self._queue_samples)) if self._queue_samples else 0.0,
             "interval_physical_ramp_mean": float(np.mean(interval_physical_ramp)) if interval_physical_ramp else 0.0,

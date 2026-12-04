@@ -1,0 +1,1311 @@
+{
+ "protocol": "Closed-loop SUMO, seed 100, test profiles 26/3/9/0/18, seed-0 final ensemble (Table II MPC ensemble); DiagMPC variants share the original plant, objective, offset and terminal term and differ only in the inner solver / horizon / regularisation.",
+ "references": {
+  "original MPC (paper, Adam H=20 unbounded)": {
+   "0": 66.12419394994156,
+   "3": 256.06270063195996,
+   "9": 328.5566525786122,
+   "18": 21.91802144427473,
+   "26": 389.2393888310591
+  },
+  "best constant u (per profile, oracle)": {
+   "26": 199.81263260543346,
+   "3": 75.0283403596282,
+   "9": 242.54303162127735,
+   "0": 41.88797087579966,
+   "18": 21.746561385492488
+  },
+  "constant u=0.3": {
+   "0": 65.34735746254523,
+   "3": 124.09391660342614,
+   "9": 242.54303162127735,
+   "18": 27.23276681075493,
+   "26": 223.35643703271944
+  },
+  "constant u=1": {
+   "0": 42.99653511077166,
+   "3": 305.6258047859867,
+   "9": 251.42906683435044,
+   "18": 21.77127990772327,
+   "26": 305.6955084796747
+  },
+  "PI-ALINEA (paper-tuned)": {
+   "0": 32.59724901229143,
+   "3": 120.65720931261778,
+   "9": 140.08010988066593,
+   "18": 21.869198629955452,
+   "26": 160.0604944444696
+  }
+ },
+ "variants": {
+  "A_adam_ms_H20": {
+   "label": "DiagMPC[adam] H=20 it=30 zmax=4.0 ms=True",
+   "args": {
+    "name": "A_adam_ms_H20",
+    "solver": "adam",
+    "H": 20,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 6,
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "A_adam_ms_H20",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 189.3,
+     "tts": 370.0844296457805,
+     "mean_action": 0.4766162931919098,
+     "breakdown": true,
+     "queue_mean": 74.57444444444444,
+     "queue_max": 168.0,
+     "served": 1759.0,
+     "final_pending": 475.0,
+     "mean_solve_s": 1.4334789315859477
+    },
+    {
+     "variant": "A_adam_ms_H20",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 232.3,
+     "tts": 215.2278539683856,
+     "mean_action": 0.4033035337924957,
+     "breakdown": true,
+     "queue_mean": 42.83,
+     "queue_max": 83.0,
+     "served": 1924.0,
+     "final_pending": 365.0,
+     "mean_solve_s": 1.8029108862082164
+    },
+    {
+     "variant": "A_adam_ms_H20",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 281.7,
+     "tts": 360.94803340981406,
+     "mean_action": 0.6029207706451416,
+     "breakdown": true,
+     "queue_mean": 65.88027777777778,
+     "queue_max": 123.0,
+     "served": 1711.0,
+     "final_pending": 486.0,
+     "mean_solve_s": 2.1812176843484243
+    },
+    {
+     "variant": "A_adam_ms_H20",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 320.0,
+     "tts": 37.21707394465183,
+     "mean_action": 0.615299642086029,
+     "breakdown": true,
+     "queue_mean": 1.191111111111111,
+     "queue_max": 9.0,
+     "served": 1933.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 2.526865776379903
+    },
+    {
+     "variant": "A_adam_ms_H20",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 340.9,
+     "tts": 21.951362935099752,
+     "mean_action": 0.6175488829612732,
+     "breakdown": false,
+     "queue_mean": 0.16527777777777777,
+     "queue_max": 2.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 2.702760952711105
+    }
+   ]
+  },
+  "B_cem_H20": {
+   "label": "DiagMPC[cem] H=20 it=30 zmax=4.0 ms=True",
+   "args": {
+    "name": "B_cem_H20",
+    "solver": "cem",
+    "H": 20,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 6,
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "B_cem_H20",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 83.8,
+     "tts": 369.58345521231496,
+     "mean_action": 0.47409847378730774,
+     "breakdown": true,
+     "queue_mean": 78.71944444444445,
+     "queue_max": 178.0,
+     "served": 1754.0,
+     "final_pending": 475.0,
+     "mean_solve_s": 0.5469991703828175
+    },
+    {
+     "variant": "B_cem_H20",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 98.6,
+     "tts": 317.9155523183383,
+     "mean_action": 0.39956042170524597,
+     "breakdown": true,
+     "queue_mean": 43.86388888888889,
+     "queue_max": 84.0,
+     "served": 1797.0,
+     "final_pending": 485.0,
+     "mean_solve_s": 0.6881507654984792
+    },
+    {
+     "variant": "B_cem_H20",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 110.0,
+     "tts": 352.8848599319098,
+     "mean_action": 0.5910298824310303,
+     "breakdown": true,
+     "queue_mean": 70.57666666666667,
+     "queue_max": 131.0,
+     "served": 1728.0,
+     "final_pending": 464.0,
+     "mean_solve_s": 0.7758093059062958
+    },
+    {
+     "variant": "B_cem_H20",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 115.5,
+     "tts": 86.54065594101324,
+     "mean_action": 0.5210375189781189,
+     "breakdown": true,
+     "queue_mean": 2.8766666666666665,
+     "queue_max": 11.0,
+     "served": 1803.0,
+     "final_pending": 70.0,
+     "mean_solve_s": 0.832662038008372
+    },
+    {
+     "variant": "B_cem_H20",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 131.3,
+     "tts": 24.084251772953817,
+     "mean_action": 0.49324777722358704,
+     "breakdown": false,
+     "queue_mean": 1.9772222222222222,
+     "queue_max": 11.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 0.9653337597846985
+    }
+   ]
+  },
+  "C_cem_H60": {
+   "label": "DiagMPC[cem] H=60 it=30 zmax=4.0 ms=True",
+   "args": {
+    "name": "C_cem_H60",
+    "solver": "cem",
+    "H": 60,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 6,
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "C_cem_H60",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 202.2,
+     "tts": 262.83842272818083,
+     "mean_action": 0.451042115688324,
+     "breakdown": true,
+     "queue_mean": 93.90944444444445,
+     "queue_max": 197.0,
+     "served": 1901.0,
+     "final_pending": 303.0,
+     "mean_solve_s": 1.5533104360103607
+    },
+    {
+     "variant": "C_cem_H60",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 262.4,
+     "tts": 278.5196213643749,
+     "mean_action": 0.4080737233161926,
+     "breakdown": true,
+     "queue_mean": 39.72694444444444,
+     "queue_max": 80.0,
+     "served": 1847.0,
+     "final_pending": 447.0,
+     "mean_solve_s": 2.0427826941013336
+    },
+    {
+     "variant": "C_cem_H60",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 321.2,
+     "tts": 241.26276796499886,
+     "mean_action": 0.586470901966095,
+     "breakdown": true,
+     "queue_mean": 80.88083333333333,
+     "queue_max": 149.0,
+     "served": 1873.0,
+     "final_pending": 303.0,
+     "mean_solve_s": 2.526500771443049
+    },
+    {
+     "variant": "C_cem_H60",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 425.4,
+     "tts": 87.08088528498388,
+     "mean_action": 0.4722912907600403,
+     "breakdown": true,
+     "queue_mean": 5.454722222222222,
+     "queue_max": 24.0,
+     "served": 1801.0,
+     "final_pending": 73.0,
+     "mean_solve_s": 3.3884647329648336
+    },
+    {
+     "variant": "C_cem_H60",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 396.5,
+     "tts": 23.91812070090945,
+     "mean_action": 0.48682600259780884,
+     "breakdown": false,
+     "queue_mean": 1.8763888888888889,
+     "queue_max": 11.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 3.1718199789524077
+    }
+   ]
+  },
+  "D_cem_H120": {
+   "label": "DiagMPC[cem] H=120 it=30 zmax=4.0 ms=True",
+   "args": {
+    "name": "D_cem_H120",
+    "solver": "cem",
+    "H": 120,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 6,
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "D_cem_H120",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 277.8,
+     "tts": 354.4915880598066,
+     "mean_action": 0.4413747191429138,
+     "breakdown": true,
+     "queue_mean": 104.39166666666667,
+     "queue_max": 211.0,
+     "served": 1784.0,
+     "final_pending": 411.0,
+     "mean_solve_s": 2.1774173537890116
+    },
+    {
+     "variant": "D_cem_H120",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 392.4,
+     "tts": 214.73469011753798,
+     "mean_action": 0.3918575346469879,
+     "breakdown": true,
+     "queue_mean": 57.71055555555556,
+     "queue_max": 105.0,
+     "served": 1930.0,
+     "final_pending": 341.0,
+     "mean_solve_s": 3.1251079102357227
+    },
+    {
+     "variant": "D_cem_H120",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 534.5,
+     "tts": 309.6693099332849,
+     "mean_action": 0.5598979592323303,
+     "breakdown": true,
+     "queue_mean": 84.93888888888888,
+     "queue_max": 154.0,
+     "served": 1787.0,
+     "final_pending": 383.0,
+     "mean_solve_s": 4.285984609524409
+    },
+    {
+     "variant": "D_cem_H120",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 520.8,
+     "tts": 43.7505309751071,
+     "mean_action": 0.5083826184272766,
+     "breakdown": true,
+     "queue_mean": 3.9566666666666666,
+     "queue_max": 22.0,
+     "served": 1905.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 4.21040016412735
+    },
+    {
+     "variant": "D_cem_H120",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 444.5,
+     "tts": 24.019653265072655,
+     "mean_action": 0.4986782670021057,
+     "breakdown": false,
+     "queue_mean": 1.9530555555555555,
+     "queue_max": 11.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 3.5890364627043407
+    }
+   ]
+  },
+  "E_adam_ms_H60": {
+   "label": "DiagMPC[adam] H=60 it=30 zmax=4.0 ms=True",
+   "args": {
+    "name": "E_adam_ms_H60",
+    "solver": "adam",
+    "H": 60,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 6,
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "E_adam_ms_H60",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 485.8,
+     "tts": 370.1919754316409,
+     "mean_action": 0.4760461151599884,
+     "breakdown": true,
+     "queue_mean": 74.85472222222222,
+     "queue_max": 168.0,
+     "served": 1758.0,
+     "final_pending": 477.0,
+     "mean_solve_s": 3.903796366850535
+    },
+    {
+     "variant": "E_adam_ms_H60",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 713.2,
+     "tts": 207.16783600161475,
+     "mean_action": 0.390028178691864,
+     "breakdown": true,
+     "queue_mean": 43.966388888888886,
+     "queue_max": 85.0,
+     "served": 1937.0,
+     "final_pending": 349.0,
+     "mean_solve_s": 5.786084081729253
+    },
+    {
+     "variant": "E_adam_ms_H60",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 676.8,
+     "tts": 309.15980907360716,
+     "mean_action": 0.6092401742935181,
+     "breakdown": true,
+     "queue_mean": 68.83555555555556,
+     "queue_max": 127.0,
+     "served": 1771.0,
+     "final_pending": 428.0,
+     "mean_solve_s": 5.4867813607056934
+    },
+    {
+     "variant": "E_adam_ms_H60",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 585.0,
+     "tts": 85.99831597292795,
+     "mean_action": 0.594192385673523,
+     "breakdown": true,
+     "queue_mean": 3.2352777777777777,
+     "queue_max": 22.0,
+     "served": 1795.0,
+     "final_pending": 84.0,
+     "mean_solve_s": 4.752871731917064
+    },
+    {
+     "variant": "E_adam_ms_H60",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 289.6,
+     "tts": 22.585720889562122,
+     "mean_action": 0.56815505027771,
+     "breakdown": false,
+     "queue_mean": 0.6883333333333334,
+     "queue_max": 8.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 2.2885422309239707
+    }
+   ]
+  },
+  "F_adam_ms_H120": {
+   "label": "DiagMPC[adam] H=120 it=30 zmax=4.0 ms=True",
+   "args": {
+    "name": "F_adam_ms_H120",
+    "solver": "adam",
+    "H": 120,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 6,
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "F_adam_ms_H120",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 815.1,
+     "tts": 319.96178356661767,
+     "mean_action": 0.47488290071487427,
+     "breakdown": true,
+     "queue_mean": 76.52055555555556,
+     "queue_max": 170.0,
+     "served": 1819.0,
+     "final_pending": 416.0,
+     "mean_solve_s": 6.633948332071304
+    },
+    {
+     "variant": "F_adam_ms_H120",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 917.4,
+     "tts": 150.76047362536193,
+     "mean_action": 0.39685121178627014,
+     "breakdown": true,
+     "queue_mean": 44.91444444444444,
+     "queue_max": 87.0,
+     "served": 2042.0,
+     "final_pending": 248.0,
+     "mean_solve_s": 7.506286066770554
+    },
+    {
+     "variant": "F_adam_ms_H120",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 689.3,
+     "tts": 311.13474479655423,
+     "mean_action": 0.6016274690628052,
+     "breakdown": true,
+     "queue_mean": 67.1375,
+     "queue_max": 125.0,
+     "served": 1770.0,
+     "final_pending": 429.0,
+     "mean_solve_s": 5.585984390974045
+    },
+    {
+     "variant": "F_adam_ms_H120",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 295.0,
+     "tts": 78.33812403405086,
+     "mean_action": 0.5301899313926697,
+     "breakdown": true,
+     "queue_mean": 4.413888888888889,
+     "queue_max": 26.0,
+     "served": 1814.0,
+     "final_pending": 62.0,
+     "mean_solve_s": 2.345460937420527
+    },
+    {
+     "variant": "F_adam_ms_H120",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 206.6,
+     "tts": 22.619310696913548,
+     "mean_action": 0.5682390928268433,
+     "breakdown": false,
+     "queue_mean": 0.7272222222222222,
+     "queue_max": 8.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 1.656512087583542
+    }
+   ]
+  },
+  "G_cem_H40": {
+   "label": "DiagMPC[cem] H=40 it=30 zmax=4.0 ms=True",
+   "args": {
+    "name": "G_cem_H40",
+    "solver": "cem",
+    "H": 40,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 6,
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "G_cem_H40",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 186.3,
+     "tts": 363.92574078808224,
+     "mean_action": 0.46954935789108276,
+     "breakdown": true,
+     "queue_mean": 84.67111111111112,
+     "queue_max": 186.0,
+     "served": 1773.0,
+     "final_pending": 449.0,
+     "mean_solve_s": 1.4139842788378398
+    },
+    {
+     "variant": "G_cem_H40",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 217.8,
+     "tts": 76.57880597973244,
+     "mean_action": 0.4067307710647583,
+     "breakdown": false,
+     "queue_mean": 38.1775,
+     "queue_max": 80.0,
+     "served": 2341.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 1.6849918325742086
+    },
+    {
+     "variant": "G_cem_H40",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 249.0,
+     "tts": 354.05127101435636,
+     "mean_action": 0.5842148065567017,
+     "breakdown": true,
+     "queue_mean": 74.915,
+     "queue_max": 136.0,
+     "served": 1727.0,
+     "final_pending": 455.0,
+     "mean_solve_s": 1.91215207974116
+    },
+    {
+     "variant": "G_cem_H40",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 317.5,
+     "tts": 89.75303470874205,
+     "mean_action": 0.48769086599349976,
+     "breakdown": true,
+     "queue_mean": 3.736111111111111,
+     "queue_max": 16.0,
+     "served": 1792.0,
+     "final_pending": 76.0,
+     "mean_solve_s": 2.4934701065222424
+    },
+    {
+     "variant": "G_cem_H40",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 314.3,
+     "tts": 23.68909764448181,
+     "mean_action": 0.5033571720123291,
+     "breakdown": false,
+     "queue_mean": 1.628611111111111,
+     "queue_max": 10.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 2.482970772186915
+    }
+   ]
+  },
+  "H_cempw6_H60": {
+   "label": "DiagMPC[cem] H=60 it=30 zmax=4.0 ms=True seg=6",
+   "args": {
+    "name": "H_cempw6_H60",
+    "solver": "cem",
+    "H": 60,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 8,
+    "n_seg": 6,
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "H_cempw6_H60",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 405.5,
+     "tts": 132.8617656870683,
+     "mean_action": 0.46641141176223755,
+     "breakdown": true,
+     "queue_mean": 80.63388888888889,
+     "queue_max": 180.0,
+     "served": 2163.0,
+     "final_pending": 63.0,
+     "mean_solve_s": 3.2431031743685406
+    },
+    {
+     "variant": "H_cempw6_H60",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 567.1,
+     "tts": 82.34094027688107,
+     "mean_action": 0.39036425948143005,
+     "breakdown": false,
+     "queue_mean": 44.899166666666666,
+     "queue_max": 85.0,
+     "served": 2365.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 4.580161394675573
+    },
+    {
+     "variant": "H_cempw6_H60",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 479.7,
+     "tts": 126.18327797085047,
+     "mean_action": 0.5804288387298584,
+     "breakdown": false,
+     "queue_mean": 93.43555555555555,
+     "queue_max": 160.0,
+     "served": 2267.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 3.8702266971270243
+    },
+    {
+     "variant": "H_cempw6_H60",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 438.4,
+     "tts": 30.128413650294146,
+     "mean_action": 0.6521250009536743,
+     "breakdown": false,
+     "queue_mean": 1.6402777777777777,
+     "queue_max": 10.0,
+     "served": 1968.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 3.539212812980016
+    },
+    {
+     "variant": "H_cempw6_H60",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 321.0,
+     "tts": 22.092981247697026,
+     "mean_action": 0.6522465944290161,
+     "breakdown": false,
+     "queue_mean": 0.2816666666666667,
+     "queue_max": 4.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 2.5452769080797832
+    }
+   ]
+  },
+  "I_cempw6_H120": {
+   "label": "DiagMPC[cem] H=120 it=30 zmax=4.0 ms=True seg=6",
+   "args": {
+    "name": "I_cempw6_H120",
+    "solver": "cem",
+    "H": 120,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 8,
+    "n_seg": 6,
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "I_cempw6_H120",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 588.3,
+     "tts": 136.10123960534733,
+     "mean_action": 0.46109867095947266,
+     "breakdown": true,
+     "queue_mean": 85.93277777777777,
+     "queue_max": 186.0,
+     "served": 2169.0,
+     "final_pending": 51.0,
+     "mean_solve_s": 4.761018051703771
+    },
+    {
+     "variant": "I_cempw6_H120",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 725.2,
+     "tts": 80.83911078562339,
+     "mean_action": 0.3849717974662781,
+     "breakdown": false,
+     "queue_mean": 43.40277777777778,
+     "queue_max": 84.0,
+     "served": 2367.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 5.906943370898564
+    },
+    {
+     "variant": "I_cempw6_H120",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 587.7,
+     "tts": 139.9096899091204,
+     "mean_action": 0.5422802567481995,
+     "breakdown": false,
+     "queue_mean": 107.14055555555555,
+     "queue_max": 176.0,
+     "served": 2260.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 4.775912388165792
+    },
+    {
+     "variant": "I_cempw6_H120",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 386.2,
+     "tts": 30.272570834457877,
+     "mean_action": 0.6757948398590088,
+     "breakdown": false,
+     "queue_mean": 1.7530555555555556,
+     "queue_max": 10.0,
+     "served": 1968.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 3.0860905488332113
+    },
+    {
+     "variant": "I_cempw6_H120",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 187.2,
+     "tts": 21.977726048330467,
+     "mean_action": 0.6535781621932983,
+     "breakdown": false,
+     "queue_mean": 0.19416666666666665,
+     "queue_max": 1.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 1.4686047037442524
+    }
+   ]
+  },
+  "J_cem_H60_du5": {
+   "label": "DiagMPC[cem] H=60 it=30 zmax=4.0 ms=True seg=0 du=5.0 rob=mean",
+   "args": {
+    "name": "J_cem_H60_du5",
+    "solver": "cem",
+    "H": 60,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 6,
+    "n_seg": 0,
+    "du": 5.0,
+    "robust": "mean",
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "J_cem_H60_du5",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 339.7,
+     "tts": 160.30759221146502,
+     "mean_action": 0.4327113926410675,
+     "breakdown": true,
+     "queue_mean": 107.73722222222223,
+     "queue_max": 214.0,
+     "served": 2128.0,
+     "final_pending": 62.0,
+     "mean_solve_s": 2.6842210749785105
+    },
+    {
+     "variant": "J_cem_H60_du5",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 430.5,
+     "tts": 135.60857981453339,
+     "mean_action": 0.37166669964790344,
+     "breakdown": true,
+     "queue_mean": 51.88055555555555,
+     "queue_max": 91.0,
+     "served": 2079.0,
+     "final_pending": 197.0,
+     "mean_solve_s": 3.4356234788894655
+    },
+    {
+     "variant": "J_cem_H60_du5",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 389.9,
+     "tts": 144.51849000285068,
+     "mean_action": 0.5149210691452026,
+     "breakdown": false,
+     "queue_mean": 111.8075,
+     "queue_max": 183.0,
+     "served": 2250.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 3.11860292951266
+    },
+    {
+     "variant": "J_cem_H60_du5",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 329.0,
+     "tts": 31.59275889664889,
+     "mean_action": 0.4445795714855194,
+     "breakdown": false,
+     "queue_mean": 3.093611111111111,
+     "queue_max": 17.0,
+     "served": 1968.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 2.6258225599924723
+    },
+    {
+     "variant": "J_cem_H60_du5",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 330.1,
+     "tts": 22.225831154882908,
+     "mean_action": 0.5,
+     "breakdown": false,
+     "queue_mean": 0.21972222222222224,
+     "queue_max": 1.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 2.641062851746877
+    }
+   ]
+  },
+  "K_cempw6_H60_robustmax": {
+   "label": "DiagMPC[cem] H=60 it=30 zmax=4.0 ms=True seg=6 du=0.0 rob=max",
+   "args": {
+    "name": "K_cempw6_H60_robustmax",
+    "solver": "cem",
+    "H": 60,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 8,
+    "n_seg": 6,
+    "du": 0.0,
+    "robust": "max",
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "K_cempw6_H60_robustmax",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 1021.6,
+     "tts": 140.9277983908852,
+     "mean_action": 0.44248929619789124,
+     "breakdown": true,
+     "queue_mean": 92.08638888888889,
+     "queue_max": 202.0,
+     "served": 2162.0,
+     "final_pending": 46.0,
+     "mean_solve_s": 8.36984522541364
+    },
+    {
+     "variant": "K_cempw6_H60_robustmax",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 875.7,
+     "tts": 85.50515781333048,
+     "mean_action": 0.3953978717327118,
+     "breakdown": false,
+     "queue_mean": 48.195277777777775,
+     "queue_max": 89.0,
+     "served": 2359.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 7.180055358012518
+    },
+    {
+     "variant": "K_cempw6_H60_robustmax",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 386.5,
+     "tts": 119.97079531858365,
+     "mean_action": 0.5830963253974915,
+     "breakdown": false,
+     "queue_mean": 86.33972222222222,
+     "queue_max": 149.0,
+     "served": 2252.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 3.1077869911988576
+    },
+    {
+     "variant": "K_cempw6_H60_robustmax",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 201.2,
+     "tts": 30.055256180663903,
+     "mean_action": 0.6323224306106567,
+     "breakdown": false,
+     "queue_mean": 1.6705555555555556,
+     "queue_max": 10.0,
+     "served": 1968.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 1.6081573744614919
+    },
+    {
+     "variant": "K_cempw6_H60_robustmax",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 181.7,
+     "tts": 22.435183900098007,
+     "mean_action": 0.6201028823852539,
+     "breakdown": false,
+     "queue_mean": 0.6466666666666666,
+     "queue_max": 6.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 1.4474599579970042
+    }
+   ]
+  },
+  "L_cempw6_H20": {
+   "label": "DiagMPC[cem] H=20 it=30 zmax=4.0 ms=True seg=6 du=0.0 rob=mean",
+   "args": {
+    "name": "L_cempw6_H20",
+    "solver": "cem",
+    "H": 20,
+    "iters": 30,
+    "zmax": 4.0,
+    "lr": 0.1,
+    "no_multistart": false,
+    "starts": [
+     0.3,
+     0.7
+    ],
+    "pop": 64,
+    "elites": 8,
+    "cem_iters": 8,
+    "n_seg": 6,
+    "du": 0.0,
+    "robust": "mean",
+    "terminal": 0.5,
+    "no_offset": false,
+    "profiles": [
+     26,
+     3,
+     9,
+     0,
+     18
+    ],
+    "seed": 100,
+    "ensemble": null,
+    "out": "/private/tmp/claude-501/-Users-lejunzhou-Desktop-traffic-surrogate-rl/ff443fed-1233-4207-abce-d470a9d382da/scratchpad/mpc_diag/variants"
+   },
+   "rows": [
+    {
+     "variant": "L_cempw6_H20",
+     "profile_index": 26,
+     "sumo_seed": 100,
+     "elapsed_s": 189.2,
+     "tts": 324.6217145698269,
+     "mean_action": 0.48510023951530457,
+     "breakdown": true,
+     "queue_mean": 72.89166666666667,
+     "queue_max": 169.0,
+     "served": 1808.0,
+     "final_pending": 428.0,
+     "mean_solve_s": 1.4356415311495463
+    },
+    {
+     "variant": "L_cempw6_H20",
+     "profile_index": 3,
+     "sumo_seed": 100,
+     "elapsed_s": 181.3,
+     "tts": 79.32418910712003,
+     "mean_action": 0.39352619647979736,
+     "breakdown": false,
+     "queue_mean": 41.5025,
+     "queue_max": 84.0,
+     "served": 2370.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 1.394860859711965
+    },
+    {
+     "variant": "L_cempw6_H20",
+     "profile_index": 9,
+     "sumo_seed": 100,
+     "elapsed_s": 167.3,
+     "tts": 105.11806583871443,
+     "mean_action": 0.6149391531944275,
+     "breakdown": false,
+     "queue_mean": 71.89277777777778,
+     "queue_max": 130.0,
+     "served": 2315.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 1.283993136882782
+    },
+    {
+     "variant": "L_cempw6_H20",
+     "profile_index": 0,
+     "sumo_seed": 100,
+     "elapsed_s": 106.3,
+     "tts": 29.556452585558098,
+     "mean_action": 0.6660128235816956,
+     "breakdown": false,
+     "queue_mean": 1.0116666666666667,
+     "queue_max": 7.0,
+     "served": 1968.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 0.7564636488755544
+    },
+    {
+     "variant": "L_cempw6_H20",
+     "profile_index": 18,
+     "sumo_seed": 100,
+     "elapsed_s": 97.4,
+     "tts": 22.337747845842195,
+     "mean_action": 0.6171817779541016,
+     "breakdown": false,
+     "queue_mean": 0.5297222222222222,
+     "queue_max": 7.0,
+     "served": 1582.0,
+     "final_pending": 0.0,
+     "mean_solve_s": 0.6830507198969523
+    }
+   ]
+  }
+ },
+ "best_constants": {
+  "26": [
+   199.81263260543346,
+   "u=0.6"
+  ],
+  "3": [
+   75.0283403596282,
+   "u=0.4"
+  ],
+  "9": [
+   242.54303162127735,
+   "u=0.3"
+  ],
+  "0": [
+   41.88797087579966,
+   "u=0.9"
+  ],
+  "18": [
+   21.746561385492488,
+   "u=0.8"
+  ]
+ }
+}

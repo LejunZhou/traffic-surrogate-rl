@@ -1,0 +1,7 @@
+# Direct SUMO-PPO on the M15 busier ramp
+
+Train seeds 0, 1 and 2 directly on the same M15 demand family using real SUMO transitions and the M14 PPO configuration. Reuse the frozen observation normalization common to the benchmark. Collect 1,000 training episodes per seed and save snapshots every 80 episodes. Validate deterministic snapshots on the existing 18 development profiles through the same SUMO evaluator used for surrogate-trained policies.
+
+Before inspecting scores, define two selections per seed. At the matched 962-episode budget use 800 training episodes and nine checkpoint evaluations after 160, 240, 320, 400, 480, 560, 640, 720 and 800 episodes. At the standard 1,000-training-episode budget use all 12 evaluations after 80 through 960 episodes, charging 216 development episodes. Apply the direct-PPO selector to development returns, with its threshold of −250 and mean-return fallback. Both selections share a training trajectory. Post-training deterministic replay permits separate simulator processes for training and checkpoint evaluation.
+
+Evaluate each selected policy on the frozen 30 ID and 12 OOD profiles with three traffic seeds per profile. Pair directly counted vehicle-hours against the previous DeepONet policies and the open meter, resampling policy seeds and shared demand profiles for the 95% intervals. Document reuse of normalization, checkpoint identities, per-seed simulator budgets, and test coverage separately. These runs belong to the busier-ramp M15 follow-up.

@@ -201,3 +201,28 @@ def test_table2_adds_a_row_per_smaller_direct_budget(tmp_path):
     head = headline(rows, ("test",))
     assert head["Surrogate-PPO vs SUMO-PPO (test)"]["reduction_pct"] == pytest.approx(100 * (1 - 8 / 11))
     assert head["Surrogate-PPO vs SUMO-PPO (1000 ep.) (test)"]["reduction_pct"] == pytest.approx(100 * (1 - 8 / 12))
+
+
+def test_direct_training_ledger_uses_reset_profile_and_road_threshold(tmp_path):
+    import gymnasium as gym
+    from rl.train_ppo import LedgerEpisodes
+
+    class ProfileEnv(gym.Env):
+        breakdown_density_veh_km = 30.0
+        current_sumo_seed = 101
+
+        def reset(self, *, seed=None, options=None):
+            self.steps = 0
+            return np.zeros(1), {"profile_set": "train", "profile_index": 7}
+
+        def step(self, action):
+            self.steps += 1
+            return np.zeros(1), -1.0, self.steps == 10, False, {"density": np.array([35.0])}
+
+    env = LedgerEpisodes(ProfileEnv(), "ledger_check", "direct_ppo", tmp_path)
+    env.reset()
+    for _ in range(10):
+        env.step(0)
+    row = json.loads(env.ledger.path.read_text())
+    assert (row["profile_set"], row["profile_id"], row["sumo_seed"]) == ("train", 7, 101)
+    assert row["breakdown"] and row["return"] == -10.0

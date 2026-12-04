@@ -1,0 +1,30 @@
+{
+  "bundle": "/Users/lejunzhou/Desktop/traffic-surrogate-rl/colab/m14_mpc_test_bundle.tar.gz",
+  "bundle_sha256": "6e54afeaa7d71a90416b5d9db2c8969287e729bc9feb2173d6ad53a924013527",
+  "bytes": 54471814,
+  "files": 73,
+  "notebook": "/Users/lejunzhou/Desktop/traffic-surrogate-rl/colab/m14_mpc_test_light.ipynb",
+  "notebook_bytes": 7360,
+  "source_run_fingerprint": "e2f714026b853a149a699a1315e563048a485b13ee2721edb396bc2a461e23be",
+  "checkpoints": [
+    {
+      "seed": 0,
+      "round": 5,
+      "directory": "m14/runs/imports/drive_20260925/runs/aggregation/m14_s0/ensemble_r5",
+      "members": 5
+    },
+    {
+      "seed": 1,
+      "round": 5,
+      "directory": "m14/runs/imports/drive_20260925/runs/aggregation/m14_s1/ensemble_r5",
+      "members": 5
+    },
+    {
+      "seed": 2,
+      "round": 4,
+      "directory": "m14/runs/imports/drive_20260925/runs/aggregation/m14_s2/ensemble_r4",
+      "members": 5
+    }
+  ],
+  "run_relative": "m14/runs/study/mpc_projected_adam_colab_v6e_20261009"
+}

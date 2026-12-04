@@ -1,0 +1,110 @@
+data:
+  store_dir: data/round0
+  sumo_config: configs/scenario.yaml
+  n_query_points: 512
+  mode: causal
+  band:
+    rho_min: 40.0
+    x_max_m: 1400.0
+    weight: 2.0
+  outflow_weight: 1.0
+  normalisers:
+    mainline_demand: 2500.0
+    ramp_inflow: 1600.0
+    flow: 2500.0
+model:
+  family: ctm_residual
+  scenario:
+    network:
+      highway_length_m: 2000.0
+      ramp_position_m: 1300.0
+      ramp_length_m: 200.0
+      speed_limit_mps: 33.33
+      ramp_speed_limit_mps: 16.67
+      ramp_entry_angle_deg: 10.0
+      acceleration_lane_length_m: 100.0
+      num_lanes: 1
+    simulation:
+      duration_s: 3600
+      step_length_s: 1
+      dt_ctrl_s: 30
+      seed: 42
+      sumo_binary: sumo
+      max_depart_delay_s: -1
+      sumo_extra_args:
+      - --extrapolate-departpos
+    demand:
+      mainline_demand_vph: 2000
+      ramp_demand_vph: 800
+      ramp_discharge_vph: 1200
+      ramp_model: metered_queue
+      demand_profile: profile
+      ramp_stopline_offset_m: 200.0
+      ramp_queue_max_veh: null
+    vehicle:
+      idm_tau_s: 1.0
+      depart_speed: desired
+      speed_dev: 0.03
+      min_gap_m: 2.0
+    detectors:
+      n_detectors: 19
+      spacing_m: 100.0
+      start_position_m: 100.0
+      vehicle_length_m: 5.0
+      density_method: occupancy
+      merge_station_lanes: mainline
+      occupancy_effective_length_m: 5.0
+      jam_density_veh_km: 142.857
+    output:
+      raw_dir: data/rollouts
+      network_dir: data/networks/default
+  params:
+    free_flow_speed_kmph: 109.77522905389597
+    backward_wave_speed_kmph: 27.333766420216627
+    jam_density_veh_km: 118.87021978525134
+    capacity_vph: 2363.0286154134383
+    merge_capacity_vph: 2256.882470715711
+    ramp_priority: 0.4445484968615382
+    capacity_drop_fraction: 0.0
+    capacity_drop_on_density: 40.0
+    capacity_drop_off_density: 25.0
+    cell_length_m: 100.0
+  fit:
+    generations: 8
+    finetune_generations: 4
+    population: 16
+    batch_trajectories: 32
+    bounds:
+    - - 0
+      - 0.45
+    - - -8
+      - 4
+    - - 0
+      - 12
+    - - -4
+      - 4
+    - - -4
+      - 4
+ensemble:
+  members: 5
+  bootstrap: true
+training:
+  n_epochs: 300
+  lr: 0.001
+  schedule: cosine
+  warmup_epochs: 5
+  weight_decay: 1.0e-06
+  batch_size: 16
+  grad_clip_norm: 1.0
+  eval_every: 5
+  seed: 0
+  num_threads: 1
+  select_on: val_rel_l2
+  steps_per_trajectory: 16
+finetune:
+  epochs: 20
+  lr: 0.0003
+output:
+  base_dir: runs/ctm_residual
+  run_name: round0
+  initial_calibration_s: 62.337557925000056

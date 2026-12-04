@@ -146,6 +146,14 @@ Surrogate-MPC is available through `mpc:<ensemble-directory>` policy specs and
 the manifest builder's explicit `--mpc-spec`. It is optional in the full M14
 workflow. Its demand access and online compute differ from the reactive PPO
 policy; disclose these when comparing it.
+The Table II configuration (H = 20, unbounded warm-started logits) is diagnosed in
+`_progress/m14_mpc_diagnosis_progress.md`: a 10-minute horizon is myopic for merge
+breakdown, the logits saturate, and per-step free-form optimisation exploits the plant;
+`scripts/mpc_diag/diag_mpc.py` holds the long-horizon piecewise-constant variants that fix it.
+The historical MPC diagnostics and the 756-episode comparison use the original
+random-demand profiles and checkpoints. Reproduce them from the archived Colab
+bundles, which contain the source and configuration snapshots used for those runs.
+The current `configs/profiles/` files describe the fixed-demand study.
 
 Manifest `accounted_runtime_s` is partial accounting of simulator and learning
 work, not measured end-to-end elapsed training time. Use `runs/commands.jsonl`

@@ -33,6 +33,23 @@ _ENV_CFG = None
 _POLICY_CACHE: dict = {}
 
 
+class InProcessSUMO:
+    """One libsumo simulation per rollout worker, with the SumoEnv connection interface."""
+    def __init__(self):
+        import libsumo
+        self.api = libsumo
+
+    def __getattr__(self, name):
+        return getattr(self.api, name)
+
+    def switch(self, label):
+        # libsumo has one simulation per process.
+        pass
+
+    def close(self, wait=True):
+        self.api.close()
+
+
 def _worker_init(env_cfg: dict, network_root: str) -> None:
     global _ENV, _ENV_CFG
     import sys
@@ -45,6 +62,12 @@ def _worker_init(env_cfg: dict, network_root: str) -> None:
     import torch
 
     torch.set_num_threads(1)
+    from rl import sumo_env_wrapper
+    import traci
+    backend = env_cfg.get("sumo_backend", "traci")
+    if backend not in ("libsumo", "traci"):
+        raise ValueError(f"unknown SUMO backend {backend!r}")
+    sumo_env_wrapper.traci = InProcessSUMO() if backend == "libsumo" else traci
     from rl.sumo_env_wrapper import SumoEnv
 
     ident = mp.current_process()._identity

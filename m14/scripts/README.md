@@ -16,6 +16,7 @@ Use `python run.py <command>` from the `m14/` folder for the supported workflow.
 | `eval_policy_profiles_sumo.py` | Evaluate explicit controller specifications on a selected profile set. | Advanced direct script; `simulate` handles one episode. |
 | `plot_sample_efficiency.py` | Plot controller returns, episode budgets, transfer gaps, and OOD performance. | `report` |
 | `plot_plant_eval.py` | Plot held-out SUMO/DeepONet fields, flow, and prediction errors after model evaluation. | Advanced direct script after `deeponet`. |
+| `run_gru_direct_baseline.py` | GRU-direct surrogate baseline (no trunk): train on the reused round-0 store, aggregation loop per seed, ID/OOD evaluation, report next to the finished study. | Separate study; Colab `colab/m14_gru_direct.ipynb`. |
 
 `pipeline` runs the public stages in order. `smoke` exercises a reduced workflow in a separate copy. Each script supports `--help`.
 

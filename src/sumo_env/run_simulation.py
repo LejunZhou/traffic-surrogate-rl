@@ -330,6 +330,7 @@ def run_simulation(
                 veh_len, float(det_cfg.get("occupancy_effective_length_m", veh_len)),
                 float(det_cfg.get("jam_density_veh_km", 1000.0 / (veh_len + float(config.get("vehicle", {}).get("min_gap_m", 2.0))))),
                 merge_station_lanes=str(det_cfg.get("merge_station_lanes", "mean")).lower(),
+                num_mainline_lanes=int(config["network"].get("num_lanes", 1)),
             )
             ramp_departed_count[k] = departed_k
             ramp_pending_count[k] = len(ramp_pending_ids)

@@ -73,6 +73,9 @@ class SumoEnv(gym.Env):
     # env). Every TraCI-touching method switches to its own label first.
     _instance_counter: int = 0
 
+    num_mainline_lanes = 1
+    count_system_tts = False
+
     def __init__(self, config: dict) -> None:
         """
         Args:
@@ -90,6 +93,8 @@ class SumoEnv(gym.Env):
         det_cfg = self.sumo_config["detectors"]
         demand_cfg = self.sumo_config["demand"]
 
+        self.count_system_tts = bool(self.env_config.get("count_system_tts", False))
+        self.num_mainline_lanes = int(self.sumo_config["network"].get("num_lanes", 1))
         self.step_len = float(sim_cfg["step_length_s"])
         self.dt_ctrl = int(sim_cfg["dt_ctrl_s"])
         self.dt_ctrl_steps = int(round(self.dt_ctrl / self.step_len))
@@ -219,7 +224,7 @@ class SumoEnv(gym.Env):
         self.density_mean = float(self.env_config.get("density_mean", 0.0))
         self.density_std = max(float(self.env_config.get("density_std", 1.0)), 1e-6)
         reward_cfg = self.env_config.get("reward", {}) or {}
-        self.reward_weights = RewardWeights.from_config(reward_cfg)
+        self.reward_weights = RewardWeights.from_config({**reward_cfg, "num_lanes": self.num_mainline_lanes})
         queue_cfg = self.env_config.get("queue", {}) or {}
         self.queue_scale = float(
             self.env_config.get(
@@ -422,6 +427,7 @@ class SumoEnv(gym.Env):
         self._queue_override_steps = 0
         self._queue_cap_exceeded_steps = 0
         self._arrived_vehicles = 0
+        self._system_vehicle_seconds = 0.0
         self._queue_samples = []
         self._physical_ramp_samples = []
         self._cum_offered = 0.0
@@ -492,7 +498,7 @@ class SumoEnv(gym.Env):
         dt_h = self.dt_ctrl / 3600.0
         self._cum_offered += (d_k + r_k) * dt_h
         self._cum_served += outflow_vph * dt_h
-        on_road = float(np.sum(density)) * self.dx_km
+        on_road = float(np.sum(density)) * self.dx_km * self.num_mainline_lanes
         queue_end = float(self._virtual_queue_length)
         queue_cap_exceeded = bool(self.ramp_queue_max_veh is not None and queue_end > self.ramp_queue_max_veh + 0.5)
         self._queue_cap_exceeded_steps += int(queue_cap_exceeded)
@@ -733,6 +739,10 @@ class SumoEnv(gym.Env):
             # Queue sample taken after the step so that a vehicle released and
             # inserted in the same step is counted out of the queue, exactly as
             # before the departure-based accounting.
+            if self.count_system_tts:
+                self._system_vehicle_seconds += self.step_len * (
+                    traci.vehicle.getIDCount() + self._virtual_queue_length + n_pending_main
+                )
             self._queue_samples.append(float(self._virtual_queue_length))
             interval_queue.append(float(self._virtual_queue_length))
 
@@ -757,6 +767,7 @@ class SumoEnv(gym.Env):
             self.dt_ctrl_steps, self.step_len, self.density_method,
             self.vehicle_length_m, self.occupancy_effective_length_m, self.jam_density_veh_km,
             merge_station_lanes=self.merge_station_lanes,
+            num_mainline_lanes=self.num_mainline_lanes,
         )
         # diagnostic (M15 merge-observation test): per-lane occupancy density of the last interval
         self.last_per_lane_density = [
@@ -786,6 +797,7 @@ class SumoEnv(gym.Env):
             "queue_after": float(self._virtual_queue_length),
             "interval_queue_mean": float(np.mean(interval_queue)) if interval_queue else 0.0,
             "interval_queue_max": float(max(interval_queue)) if interval_queue else 0.0,
+            **({"system_tts_veh_h": self._system_vehicle_seconds / 3600.0} if self.count_system_tts else {}),
             "episode_queue_mean": float(np.mean(self._queue_samples)) if self._queue_samples else 0.0,
             "episode_queue_max": float(max(self._queue_samples)) if self._queue_samples else 0.0,
             "interval_physical_ramp_mean": float(np.mean(interval_physical_ramp)) if interval_physical_ramp else 0.0,

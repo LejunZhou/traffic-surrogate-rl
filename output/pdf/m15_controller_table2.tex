@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\caption{Three-lane M15 controller comparison in microscopic SUMO.}
+\label{tab:m15_controller_comparison}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l*{8}{c}@{}}
+\hline
+Method & \multicolumn{3}{c}{In-distribution} & \multicolumn{3}{c}{Out-of-distribution} & \multicolumn{2}{c}{Training cost} \\
+\cline{2-4}\cline{5-7}\cline{8-9}
+& TTS & Mean queue & Max queue & TTS & Mean queue & Max queue & SUMO runs & Compute \\
+& (veh h) & (veh) & (veh) & (veh h) & (veh) & (veh) & (episodes) & (h) \\
+\hline
+Constant u = 0 & $517.55$ & $447.50$ & $884.10$ & $507.02$ & $432.05$ & $837.42$ & $0$ & $0.00$ \\
+Constant u = 0.5 & $140.46$ & $49.36$ & $109.12$ & $147.70$ & $34.26$ & $79.58$ & $0$ & $0.00$ \\
+Constant u = 0.8 & $116.50$ & $15.31$ & $46.56$ & $135.96$ & $12.28$ & $33.42$ & $132$ & $0.05$ \\
+Constant u = 1 & $115.37$ & $14.39$ & $44.86$ & $134.00$ & $10.92$ & $31.44$ & $0$ & $0.00$ \\
+\hline
+Direct SUMO-PPO (matched) & $145.65\,\pm\,34.65$ & $66.70\,\pm\,36.00$ & $139.02\,\pm\,63.88$ & $151.64\,\pm\,22.41$ & $66.16\,\pm\,25.66$ & $130.73\,\pm\,34.48$ & $962$ & $0.26$ \\
+Direct SUMO-PPO (standard) & $120.33\,\pm\,13.32$ & $40.27\,\pm\,14.05$ & $93.40\,\pm\,26.06$ & $134.51\,\pm\,8.49$ & $47.88\,\pm\,11.43$ & $108.63\,\pm\,17.70$ & $1,216$ & $0.33$ \\
+\hline
+Calibrated CTM-PPO & $115.92\,\pm\,6.96$ & $25.16\,\pm\,3.80$ & $65.91\,\pm\,7.43$ & $138.45\,\pm\,9.17$ & $33.16\,\pm\,7.27$ & $82.40\,\pm\,17.38$ & $962$ & $0.87$ \\
+Hybrid CTM-PPO & $115.91\,\pm\,2.95$ & $19.41\,\pm\,5.23$ & $55.90\,\pm\,9.59$ & $140.10\,\pm\,5.07$ & $25.01\,\pm\,20.86$ & $63.77\,\pm\,49.49$ & $962$ & $0.86$ \\
+MLP-PPO & $109.03\,\pm\,10.09$ & $23.01\,\pm\,6.91$ & $62.97\,\pm\,14.53$ & $137.72\,\pm\,7.72$ & $42.14\,\pm\,5.06$ & $104.69\,\pm\,14.12$ & $944$ & $0.67$ \\
+Compact FNO-PPO & $109.02\,\pm\,9.20$ & $21.69\,\pm\,3.18$ & $61.07\,\pm\,3.45$ & $130.30\,\pm\,5.62$ & $32.43\,\pm\,17.12$ & $80.56\,\pm\,37.04$ & $962$ & $0.84$ \\
+GRU-direct-PPO & $101.79\,\pm\,0.51$ & $21.51\,\pm\,1.39$ & $59.16\,\pm\,0.53$ & $123.46\,\pm\,4.01$ & $35.87\,\pm\,2.82$ & $92.74\,\pm\,6.50$ & $944$ & $3.12$ \\
+DeepONet-PPO & $\mathbf{99.84\,\pm\,0.54}$ & $19.20\,\pm\,0.22$ & $56.47\,\pm\,1.38$ & $\mathbf{119.06\,\pm\,2.80}$ & $32.16\,\pm\,1.99$ & $86.77\,\pm\,3.51$ & $962$ & $3.42$ \\
+\hline\end{tabular*}
+\parbox{\textwidth}{\footnotesize Each policy seed was evaluated on 30 in-distribution and 12 out-of-distribution profiles, each with three traffic seeds. Learned rows show mean $\pm$ sample SD across three policy seeds. TTS is full-episode total time spent in vehicle-hours. Queues count ramp vehicles. Max queue is the mean of the one-second peak from each episode. Costs are means per policy seed and exclude final testing. The 0.8 meter was selected in a 132-run sweep. The 944-episode mean corresponds to 962, 908 and 962 runs. Surrogate costs include the shared 692 initial runs. Direct PPO hours sum simulator training and validation episode times and exclude gradient updates. The congestion-augmented DeepONet was tested with a frozen policy. Three-lane controller scores for a PPO policy trained on that update, ALINEA, PI-ALINEA and surrogate MPC are pending.}
+\end{table*}

@@ -74,6 +74,25 @@ If SUMO is managed separately, install `.[dev]` and put both `sumo` and
 The simulation command saves a complete trajectory and metrics in
 `runs/simulation/`. It works before training data or checkpoints exist.
 
+## Calibrated CTM-PPO baseline
+
+The new physical-model comparison reuses round-0 SUMO data, calibrates plain
+CTM and an optional capacity-drop extension, and trains PPO with SUMO
+development-set selection and on-policy recalibration. Start with
+[`../colab/m14_ctm_ppo.ipynb`](../colab/m14_ctm_ppo.ipynb) for Colab or the
+[CTM workflow guide](docs/ctm_baseline.md) for local commands and assumptions.
+It writes a separate study; full comparative results require running it.
+
+## GRU-direct surrogate baseline
+
+A non-operator ablation of the learned surrogate: the same causal GRU branch with an
+MLP read-out straight to the 19 densities and the exit flow, no trunk
+([configs/gru_direct.yaml](configs/gru_direct.yaml)). It reuses the round-0 store and runs
+the same aggregation loop, PPO, seeds and frozen evaluation as Surrogate-PPO:
+`python scripts/run_gru_direct_baseline.py --stage all --store data/round0 --seeds 0 1 2`
+(`--reference <finished study>` adds the DeepONet rows and paired reductions to the report).
+The completed three-seed ACC comparison supplied the normalized interval time to the direct decoder. See the [experiment record](../_progress/m16_gru_direct_acc_run_progress.md) for the results and frozen run. The [earlier Colab notebook](../colab/m14_gru_direct.ipynb) describes the original decoder without the explicit clock.
+
 ## Run the study
 
 ```bash

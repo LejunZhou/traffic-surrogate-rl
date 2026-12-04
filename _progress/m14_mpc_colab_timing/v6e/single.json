@@ -1,0 +1,441 @@
+{
+  "status": "complete",
+  "updated": "2026-10-09T08:55:15.146656+00:00",
+  "hardware": {
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "cpu": "AMD EPYC 9B14",
+    "logical_cpus": 44,
+    "available_cpus": 44,
+    "cgroup_cpu_quota": {
+      "/sys/fs/cgroup/cpu.max": "max 100000"
+    },
+    "gpu_inventory": "No nvidia-smi",
+    "solver_device": "cpu",
+    "torch_cuda_available": false,
+    "python": "3.13.16",
+    "torch": "2.9.0+cpu",
+    "scipy": "1.16.3",
+    "numpy": "2.1.3",
+    "torch_threads": 1,
+    "sumo": "Eclipse SUMO sumo 1.27.1"
+  },
+  "snapshot_provenance": {
+    "split": "val",
+    "profile_index": 17,
+    "source": "m14/runs/study/mpc_remaining_zero_20261009/pilot_s0/projected_adam_remaining_T0_free_val017_s10017/trace.json",
+    "source_sha256": "3946f71a8226825f0a77fcce08918e56f274f624bab08dd3d0b6bc4c3dc2fc18"
+  },
+  "cases_completed": 24,
+  "planned_solves": 24,
+  "results": [
+    {
+      "mode": "fixed_10_updates",
+      "k": 0,
+      "nominal_horizon": 120,
+      "effective_horizon": 120,
+      "representation": "free",
+      "seconds": 2.56480456700001,
+      "external_seconds": 2.5762816830000475,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 80.76363372802734,
+      "initial_cost": 98.10455322265625,
+      "u0": 0.0,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 0,
+      "nominal_horizon": 120,
+      "effective_horizon": 120,
+      "representation": "free",
+      "seconds": 1.2705963070000053,
+      "external_seconds": 1.280778994000002,
+      "iterations": 5,
+      "objective_calls": 6,
+      "best_cost": 87.44145965576172,
+      "initial_cost": 98.10455322265625,
+      "u0": 0.0,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 0,
+      "nominal_horizon": 120,
+      "effective_horizon": 120,
+      "representation": "blocks6",
+      "seconds": 2.5465008929999158,
+      "external_seconds": 2.559527219000074,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 95.99411010742188,
+      "initial_cost": 98.10455322265625,
+      "u0": 0.32548773288726807,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 0,
+      "nominal_horizon": 120,
+      "effective_horizon": 120,
+      "representation": "blocks6",
+      "seconds": 1.269010417000004,
+      "external_seconds": 1.28135988300005,
+      "iterations": 5,
+      "objective_calls": 6,
+      "best_cost": 95.99411010742188,
+      "initial_cost": 98.10455322265625,
+      "u0": 0.32548773288726807,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 0,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "free",
+      "seconds": 1.1964126000000306,
+      "external_seconds": 1.201424778000046,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 16.507749557495117,
+      "initial_cost": 20.080852508544922,
+      "u0": 0.0,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 0,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "free",
+      "seconds": 1.0758775570000125,
+      "external_seconds": 1.080806435999989,
+      "iterations": 9,
+      "objective_calls": 10,
+      "best_cost": 16.571474075317383,
+      "initial_cost": 20.080852508544922,
+      "u0": 0.0,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 0,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "blocks6",
+      "seconds": 1.1881426630000078,
+      "external_seconds": 1.1930359010000302,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 17.81385040283203,
+      "initial_cost": 20.080852508544922,
+      "u0": 0.2015732377767563,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 0,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "blocks6",
+      "seconds": 1.0419255479999947,
+      "external_seconds": 1.0468203860000358,
+      "iterations": 9,
+      "objective_calls": 10,
+      "best_cost": 17.81385040283203,
+      "initial_cost": 20.080852508544922,
+      "u0": 0.2015732377767563,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 20,
+      "nominal_horizon": 120,
+      "effective_horizon": 100,
+      "representation": "free",
+      "seconds": 2.110037377000026,
+      "external_seconds": 2.1197212739999713,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 88.45589447021484,
+      "initial_cost": 88.45589447021484,
+      "u0": 0.9574331641197205,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 20,
+      "nominal_horizon": 120,
+      "effective_horizon": 100,
+      "representation": "free",
+      "seconds": 1.099526830000059,
+      "external_seconds": 1.108376407000037,
+      "iterations": 5,
+      "objective_calls": 6,
+      "best_cost": 88.45589447021484,
+      "initial_cost": 88.45589447021484,
+      "u0": 0.9574331641197205,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 20,
+      "nominal_horizon": 120,
+      "effective_horizon": 100,
+      "representation": "blocks6",
+      "seconds": 2.0882889750000686,
+      "external_seconds": 2.0995676510000294,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 99.40165710449219,
+      "initial_cost": 102.1979751586914,
+      "u0": 0.6787942051887512,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 20,
+      "nominal_horizon": 120,
+      "effective_horizon": 100,
+      "representation": "blocks6",
+      "seconds": 1.0956712410001046,
+      "external_seconds": 1.1073384069999292,
+      "iterations": 5,
+      "objective_calls": 6,
+      "best_cost": 100.12482452392578,
+      "initial_cost": 102.1979751586914,
+      "u0": 0.5188053250312805,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 20,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "free",
+      "seconds": 1.2029847879999807,
+      "external_seconds": 1.2078315569999631,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 41.45553207397461,
+      "initial_cost": 41.53916931152344,
+      "u0": 0.6629673838615417,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 20,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "free",
+      "seconds": 1.0620679310000014,
+      "external_seconds": 1.0664427300000625,
+      "iterations": 9,
+      "objective_calls": 10,
+      "best_cost": 41.45553207397461,
+      "initial_cost": 41.53916931152344,
+      "u0": 0.6629673838615417,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 20,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "blocks6",
+      "seconds": 1.1952894510000078,
+      "external_seconds": 1.2004283990000886,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 41.88359069824219,
+      "initial_cost": 42.69517135620117,
+      "u0": 0.6671059727668762,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 20,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "blocks6",
+      "seconds": 1.1009917700000642,
+      "external_seconds": 1.1056909779999842,
+      "iterations": 9,
+      "objective_calls": 10,
+      "best_cost": 41.88359069824219,
+      "initial_cost": 42.69517135620117,
+      "u0": 0.6671059727668762,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 40,
+      "nominal_horizon": 120,
+      "effective_horizon": 80,
+      "representation": "free",
+      "seconds": 1.6798702909999292,
+      "external_seconds": 1.688491268000007,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 90.40098571777344,
+      "initial_cost": 90.40098571777344,
+      "u0": 1.0,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 40,
+      "nominal_horizon": 120,
+      "effective_horizon": 80,
+      "representation": "free",
+      "seconds": 1.1537420729999894,
+      "external_seconds": 1.1604157310000573,
+      "iterations": 7,
+      "objective_calls": 8,
+      "best_cost": 90.40098571777344,
+      "initial_cost": 90.40098571777344,
+      "u0": 1.0,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 40,
+      "nominal_horizon": 120,
+      "effective_horizon": 80,
+      "representation": "blocks6",
+      "seconds": 1.6773918310000226,
+      "external_seconds": 1.6843202689999544,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 97.19536590576172,
+      "initial_cost": 105.18154907226562,
+      "u0": 0.2984262704849243,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 40,
+      "nominal_horizon": 120,
+      "effective_horizon": 80,
+      "representation": "blocks6",
+      "seconds": 1.1741769369999702,
+      "external_seconds": 1.182558395000001,
+      "iterations": 7,
+      "objective_calls": 8,
+      "best_cost": 97.19536590576172,
+      "initial_cost": 105.18154907226562,
+      "u0": 0.2984262704849243,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 40,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "free",
+      "seconds": 1.169643487999906,
+      "external_seconds": 1.174002787000063,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 68.51786804199219,
+      "initial_cost": 69.26770782470703,
+      "u0": 1.0,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 40,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "free",
+      "seconds": 1.0721424879999404,
+      "external_seconds": 1.077199746999895,
+      "iterations": 9,
+      "objective_calls": 10,
+      "best_cost": 68.51786804199219,
+      "initial_cost": 69.26770782470703,
+      "u0": 1.0,
+      "termination": [
+        "time_budget"
+      ]
+    },
+    {
+      "mode": "fixed_10_updates",
+      "k": 40,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "blocks6",
+      "seconds": 1.1859604210000043,
+      "external_seconds": 1.1911800489999678,
+      "iterations": 10,
+      "objective_calls": 11,
+      "best_cost": 70.7948989868164,
+      "initial_cost": 72.40240478515625,
+      "u0": 0.561321496963501,
+      "termination": [
+        "iteration_limit"
+      ]
+    },
+    {
+      "mode": "one_second_budget",
+      "k": 40,
+      "nominal_horizon": 60,
+      "effective_horizon": 60,
+      "representation": "blocks6",
+      "seconds": 1.0731398449999006,
+      "external_seconds": 1.0781450729999733,
+      "iterations": 9,
+      "objective_calls": 10,
+      "best_cost": 70.7948989868164,
+      "initial_cost": 72.40240478515625,
+      "u0": 0.561321496963501,
+      "termination": [
+        "time_budget"
+      ]
+    }
+  ],
+  "interpretation": "Hardware probe only, not policy evaluation. Fixed-iteration solves measure CPU speed. The unchanged controller intentionally consumes about one second per action; faster hardware mainly allows more updates within that second, so speed alone does not shorten an episode proportionally. GPU inventory is reported but this controller computes on CPU. Software differences can affect timings and actions."
+}

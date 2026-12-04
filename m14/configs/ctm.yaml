@@ -1,0 +1,37 @@
+# Bounded study defaults. CLI smoke overrides reduce this to two candidates.
+# Validation selects between plain and capacity-drop variants; report the chosen
+# variant explicitly. To compare them as separate arms, set model.variant instead.
+data:
+  # Set this to the shared round-0 store when calibrating an aggregation fork.
+  normalization_store: null
+  normalisers:
+    mainline_demand: 2500.0
+    ramp_inflow: 1600.0
+    flow: 2500.0
+model:
+  variants: [plain, capacity_drop]
+  # For aggregation, initialize with the previous calibrated parameter dictionary.
+  initial_params:
+    cell_length_m: 100.0
+    capacity_vph: 2400.0
+    merge_capacity_vph: 2200.0
+search:
+  n_candidates: 64
+  max_train_files: 128
+  max_val_files: null
+  validation_shortlist: 3  # per variant, fixed before validation
+  local_refinement_candidates: 16  # included in the total 64, uses train only
+  local_refinement_radius: 0.15
+  batch_size: 32
+  report_full_train: true
+  bounds:
+    free_flow_speed_kmph: [80.0, 120.0]
+    backward_wave_speed_kmph: [12.0, 30.0]
+    # Stay within the shared environment's 143 veh/km density observation clip.
+    jam_density_veh_km: [115.0, 142.857]
+    capacity_vph: [1800.0, 2600.0]
+    merge_capacity_vph: [1600.0, 2400.0]
+    ramp_priority: [0.15, 0.45]
+    capacity_drop_fraction: [0.05, 0.25]
+    capacity_drop_on_density: [32.0, 55.0]
+    capacity_drop_off_density: [18.0, 30.0]

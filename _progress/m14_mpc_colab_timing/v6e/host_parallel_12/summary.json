@@ -1,0 +1,640 @@
+{
+  "status": "complete",
+  "workers": 12,
+  "max_cases": 4,
+  "child_timeout_s": 600.0,
+  "elapsed_s": 17.304467426999963,
+  "benchmark_sha256": "6c7e5e9dd2e39f768e0eb3c6c0e28c7647ae971083578eba5dcff587c145dfe1",
+  "before": {
+    "utc": "2026-10-09T08:56:42.003530+00:00",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "logical_cpus": 44,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "load_average": [
+      0.92919921875,
+      0.529296875,
+      0.31982421875
+    ],
+    "ram": {
+      "MemTotal_bytes": 185701756928,
+      "MemAvailable_bytes": 182490730496,
+      "SwapTotal_bytes": 0,
+      "SwapFree_bytes": 0
+    },
+    "cgroup": {
+      "/sys/fs/cgroup/cpu.max": "max 100000",
+      "/sys/fs/cgroup/cpu.stat": {
+        "usage_usec": 28085224,
+        "user_usec": 24650801,
+        "system_usec": 3434422,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 0,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "/sys/fs/cgroup/cpuset.cpus.effective": "0-43",
+      "/sys/fs/cgroup/memory.max": "max",
+      "/sys/fs/cgroup/memory.current": "1295519744"
+    }
+  },
+  "after": {
+    "utc": "2026-10-09T08:56:59.309359+00:00",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "logical_cpus": 44,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "load_average": [
+      4.21435546875,
+      1.3056640625,
+      0.58056640625
+    ],
+    "ram": {
+      "MemTotal_bytes": 185701756928,
+      "MemAvailable_bytes": 182508294144,
+      "SwapTotal_bytes": 0,
+      "SwapFree_bytes": 0
+    },
+    "cgroup": {
+      "/sys/fs/cgroup/cpu.max": "max 100000",
+      "/sys/fs/cgroup/cpu.stat": {
+        "usage_usec": 28190426,
+        "user_usec": 24708695,
+        "system_usec": 3481730,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 0,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "/sys/fs/cgroup/cpuset.cpus.effective": "0-43",
+      "/sys/fs/cgroup/memory.max": "max",
+      "/sys/fs/cgroup/memory.current": "1295204352"
+    }
+  },
+  "cpu_counter_deltas": {
+    "/sys/fs/cgroup/cpu.stat": {
+      "usage_usec": 105202,
+      "user_usec": 57894,
+      "system_usec": 47308,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 0,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "children": [
+    {
+      "worker": 0,
+      "returncode": 0,
+      "elapsed_s": 16.85190597099995,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_0.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_0.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 1,
+      "returncode": 0,
+      "elapsed_s": 17.10229958100001,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_1.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_1.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 2,
+      "returncode": 0,
+      "elapsed_s": 16.650685995000003,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_2.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_2.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 3,
+      "returncode": 0,
+      "elapsed_s": 17.3022202169999,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_3.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_3.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 4,
+      "returncode": 0,
+      "elapsed_s": 16.453226986999994,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_4.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_4.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 5,
+      "returncode": 0,
+      "elapsed_s": 17.149925245999952,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_5.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_5.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 6,
+      "returncode": 0,
+      "elapsed_s": 17.099254172000087,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_6.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_6.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 7,
+      "returncode": 0,
+      "elapsed_s": 16.347266500999922,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_7.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_7.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 8,
+      "returncode": 0,
+      "elapsed_s": 16.747837033999986,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_8.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_8.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 9,
+      "returncode": 0,
+      "elapsed_s": 17.200485329999992,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_9.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_9.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 10,
+      "returncode": 0,
+      "elapsed_s": 16.797372777999954,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_10.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_10.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    },
+    {
+      "worker": 11,
+      "returncode": 0,
+      "elapsed_s": 16.749527443000034,
+      "error": null,
+      "raw_report": "/content/traffic-surrogate-rl/host_parallel_12/worker_11.json",
+      "log": "/content/traffic-surrogate-rl/host_parallel_12/worker_11.log",
+      "status": "complete",
+      "cases_completed": 8,
+      "hardware": {
+        "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+        "cpu": "AMD EPYC 9B14",
+        "logical_cpus": 44,
+        "available_cpus": 44,
+        "cgroup_cpu_quota": {
+          "/sys/fs/cgroup/cpu.max": "max 100000"
+        },
+        "gpu_inventory": "No nvidia-smi",
+        "solver_device": "cpu",
+        "torch_cuda_available": false,
+        "python": "3.13.16",
+        "torch": "2.9.0+cpu",
+        "scipy": "1.16.3",
+        "numpy": "2.1.3",
+        "torch_threads": 1,
+        "sumo": "Eclipse SUMO sumo 1.27.1"
+      }
+    }
+  ],
+  "aggregates": {
+    "H120_blocks6": {
+      "fixed_10_updates_seconds": {
+        "n": 12,
+        "mean": 2.905000265499988,
+        "median": 2.919989762,
+        "min": 2.733111151000003,
+        "max": 3.0158313109999426
+      },
+      "fixed_10_updates_iterations": {
+        "n": 12,
+        "mean": 10,
+        "median": 10.0,
+        "min": 10,
+        "max": 10
+      },
+      "one_second_budget_seconds": {
+        "n": 12,
+        "mean": 1.1977663940833168,
+        "median": 1.198498198999971,
+        "min": 1.1447827660000485,
+        "max": 1.2491317530000288
+      },
+      "one_second_budget_iterations": {
+        "n": 12,
+        "mean": 4,
+        "median": 4.0,
+        "min": 4,
+        "max": 4
+      }
+    },
+    "H120_free": {
+      "fixed_10_updates_seconds": {
+        "n": 12,
+        "mean": 2.8979653275833073,
+        "median": 2.9297569734999342,
+        "min": 2.7266353129999743,
+        "max": 3.0369746039999654
+      },
+      "fixed_10_updates_iterations": {
+        "n": 12,
+        "mean": 10,
+        "median": 10.0,
+        "min": 10,
+        "max": 10
+      },
+      "one_second_budget_seconds": {
+        "n": 12,
+        "mean": 1.1874040930833398,
+        "median": 1.1872388769999702,
+        "min": 1.1278882909999766,
+        "max": 1.2344844469999998
+      },
+      "one_second_budget_iterations": {
+        "n": 12,
+        "mean": 4,
+        "median": 4.0,
+        "min": 4,
+        "max": 4
+      }
+    },
+    "H60_blocks6": {
+      "fixed_10_updates_seconds": {
+        "n": 12,
+        "mean": 1.3472119806666853,
+        "median": 1.3438821725000025,
+        "min": 1.2890010300000085,
+        "max": 1.4111308120000103
+      },
+      "fixed_10_updates_iterations": {
+        "n": 12,
+        "mean": 10,
+        "median": 10.0,
+        "min": 10,
+        "max": 10
+      },
+      "one_second_budget_seconds": {
+        "n": 12,
+        "mean": 1.0694857522499983,
+        "median": 1.065606915499984,
+        "min": 1.0344513309999002,
+        "max": 1.101028829000029
+      },
+      "one_second_budget_iterations": {
+        "n": 12,
+        "mean": 8,
+        "median": 8.0,
+        "min": 8,
+        "max": 8
+      }
+    },
+    "H60_free": {
+      "fixed_10_updates_seconds": {
+        "n": 12,
+        "mean": 1.3470409039999822,
+        "median": 1.3519867549999844,
+        "min": 1.291210408999973,
+        "max": 1.4052029329999414
+      },
+      "fixed_10_updates_iterations": {
+        "n": 12,
+        "mean": 10,
+        "median": 10.0,
+        "min": 10,
+        "max": 10
+      },
+      "one_second_budget_seconds": {
+        "n": 12,
+        "mean": 1.0828748123333487,
+        "median": 1.079001281500041,
+        "min": 1.0534675249999736,
+        "max": 1.121231944000101
+      },
+      "one_second_budget_iterations": {
+        "n": 12,
+        "mean": 8,
+        "median": 8.0,
+        "min": 8,
+        "max": 8
+      }
+    }
+  },
+  "interpretation": "Concurrent host CPU timing only, not SUMO policy evaluation. Each child retains one Torch/BLAS thread and unchanged solver code. Partial results remain identifiable by child status; hardware/software are recorded per child."
+}

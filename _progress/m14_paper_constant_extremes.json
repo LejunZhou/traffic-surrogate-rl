@@ -1,0 +1,57 @@
+{
+  "provenance": "runs/eval/m14_paper_constant_extremes/provenance.json",
+  "splits": {
+    "test": {
+      "u=0": {
+        "tts_veh_h": 259.2088782642187,
+        "episode_queue_mean": 232.0530833333333,
+        "episode_queue_max": 456.5,
+        "served_veh": 1542.8777777777777,
+        "return": -258.6634970693125,
+        "n_episodes": 90,
+        "training_sumo_episodes": 0,
+        "training_wall_h": 0.0,
+        "teleports_total": 0,
+        "discarded_mainline_total": 0
+      },
+      "u=1": {
+        "tts_veh_h": 76.96249161971251,
+        "episode_queue_mean": 0.12777777777777777,
+        "episode_queue_max": 1.0,
+        "served_veh": 1852.0111111111112,
+        "return": -91.21115807543198,
+        "n_episodes": 90,
+        "training_sumo_episodes": 0,
+        "training_wall_h": 0.0,
+        "teleports_total": 0,
+        "discarded_mainline_total": 0
+      }
+    },
+    "ood": {
+      "u=0": {
+        "tts_veh_h": 262.35349175382026,
+        "episode_queue_mean": 229.66483796296293,
+        "episode_queue_max": 435.0833333333333,
+        "served_veh": 1573.2777777777778,
+        "return": -261.6857934155398,
+        "n_episodes": 36,
+        "training_sumo_episodes": 0,
+        "training_wall_h": 0.0,
+        "teleports_total": 0,
+        "discarded_mainline_total": 0
+      },
+      "u=1": {
+        "tts_veh_h": 88.23527312873414,
+        "episode_queue_mean": 0.12432870370370372,
+        "episode_queue_max": 1.0,
+        "served_veh": 1885.7777777777778,
+        "return": -103.1708924687571,
+        "n_episodes": 36,
+        "training_sumo_episodes": 0,
+        "training_wall_h": 0.0,
+        "teleports_total": 0,
+        "discarded_mainline_total": 0
+      }
+    }
+  }
+}
