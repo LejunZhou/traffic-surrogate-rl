@@ -16,6 +16,7 @@
 | Compact FNO-PPO | 109.02 ± 9.20 | 21.69 ± 3.18 | 61.07 ± 3.45 | 130.30 ± 5.62 | 32.43 ± 17.12 | 80.56 ± 37.04 | 962 | 0.84 |
 | GRU-direct-PPO | 101.79 ± 0.51 | 21.51 ± 1.39 | 59.16 ± 0.53 | 123.46 ± 4.01 | 35.87 ± 2.82 | 92.74 ± 6.50 | 944 | 3.12 |
 | DeepONet-PPO | 99.84 ± 0.54 | 19.20 ± 0.22 | 56.47 ± 1.38 | 119.06 ± 2.80 | 32.16 ± 1.99 | 86.77 ± 3.51 | 962 | 3.42 |
+| Surrogate-MPC | 111.13 ± 1.89 | 19.19 ± 1.35 | 57.91 ± 3.34 | 135.06 ± 5.68 | 25.76 ± 1.77 | 72.39 ± 0.61 | 962 | 3.22 |
 
 Each policy seed was evaluated on 30 in-distribution and 12 out-of-distribution profiles, each with three traffic seeds. Learned rows show mean ± sample SD across three policy seeds.
 
@@ -25,8 +26,10 @@ Costs are means per policy seed and exclude final testing. The 0.8 meter was sel
 
 Surrogate costs include the shared 692 initial runs. Direct PPO hours sum simulator training and validation episode times and exclude gradient updates.
 
-The congestion-augmented DeepONet was tested with a frozen policy. Three-lane controller scores for a PPO policy trained on that update, ALINEA, PI-ALINEA and surrogate MPC are pending.
+MPC uses the final DeepONet ensembles and a 10-minute horizon with known demand. Its cost covers inherited data and plant fitting. Online planning time is reported separately.
 
-The prescribed closed and half-open meters were scored on 252 additional SUMO episodes. All reported held-out runs had zero teleports. Direct PPO used 800 training plus 162 validation runs at the matched budget and 1,000 training plus 216 validation runs at the standard budget.
+The congestion-augmented DeepONet was tested with a frozen policy. A PPO policy trained on that update, ALINEA and PI-ALINEA remain unevaluated here.
 
-[Raw aggregation by training seed](../m14/runs/m15_table2/table.json) · [Reproduction script](../m14/experiments/m15_busy/controller_table2.py) · [ACC manuscript table](../paper/root.tex#L759)
+The prescribed closed and half-open meters were scored on 252 additional SUMO episodes. Direct PPO used 800 training plus 162 validation runs at the matched budget and 1,000 training plus 216 validation runs at the standard budget.
+
+[Three-lane MPC evaluation and online timing](m15_mpc_progress.md) · [Raw aggregation by training seed](../m14/runs/m15_table2/table.json) · [Reproduction script](../m14/experiments/m15_busy/controller_table2.py) · [ACC manuscript table](../paper/root.tex#L759)

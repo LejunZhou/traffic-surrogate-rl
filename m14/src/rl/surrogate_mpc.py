@@ -130,12 +130,14 @@ class SurrogateMPC:
                 a = r_future[h] * dt_h
                 cap = u[h] * self.D * dt_h
                 rel = _softmin(Q + a, cap, self.tau * dt_h * 10.0)
-                drain = torch.clamp(torch.minimum(Q * 3600.0 / self.dt, torch.clamp(torch.tensor(self.D) - r_future[h], min=0.0)), min=0.0)
-                q_ref = torch.clamp(d_future[h] + r_future[h] + (drain if self.w.drain_allowance else 0.0), max=self.w.q_cap_value) \
-                    if self.w.q_ref_mode == "offered" else torch.tensor(self.w.q_ref)
+                if self.w.form != "tts":
+                    drain = torch.clamp(torch.minimum(Q * 3600.0 / self.dt, torch.clamp(torch.tensor(self.D) - r_future[h], min=0.0)), min=0.0)
+                    q_ref = torch.clamp(d_future[h] + r_future[h] + (drain if self.w.drain_allowance else 0.0), max=self.w.q_cap_value) \
+                        if self.w.q_ref_mode == "offered" else torch.tensor(self.w.q_ref)
+                    q_refs.append(q_ref)
                 Q = Q + a - rel
-                q_r.append(rel / dt_h); Qs.append(Q); q_refs.append(q_ref)
-            q_r = torch.stack(q_r); Qs = torch.stack(Qs); q_refs = torch.stack(q_refs)
+                q_r.append(rel / dt_h); Qs.append(Q)
+            q_r = torch.stack(q_r); Qs = torch.stack(Qs)
             q_channel = torch.cat([hist_prefix, q_r / self.norm.inflow_scale, torch.zeros(self.K - k - H)])
             rho_sum = 0.0; q_sum = 0.0
             for model, table, h0 in zip(self.models, self.tables, prefix_states):
@@ -156,17 +158,18 @@ class SurrogateMPC:
             rho = torch.clamp(self.norm.z_to_density(rho_sum / M) + offset, min=0.0)
             q_out = torch.clamp(q_sum / M * self.norm.flow_scale, min=0.0)
             if self.w.form == "tts":
-                on_road = rho.sum(dim=1) * self.dx_km
+                on_road = rho.sum(dim=1) * self.dx_km * self.w.num_lanes
                 offered = torch.cumsum((d_future + r_future) * dt_h, 0) + self.cum_offered
                 served = torch.cumsum(q_out * dt_h, 0) + self.cum_served
                 backlog = torch.clamp(offered - served - on_road - Qs, min=0.0)
                 cost = ((on_road + Qs + backlog) * dt_h).sum() / self.w.tts_scale
                 cost = cost + self.terminal_weight * (Qs[-1] + backlog[-1]) * dt_h / self.w.tts_scale
             else:
+                q_refs = torch.stack(q_refs)
                 lost = torch.clamp(q_refs - q_out, min=0.0) / q_refs
                 cost = (self.w.delta * lost + self.w.beta * (Qs / Qn) ** 2 + self.w.gamma * rho.std(dim=1) / sig).sum()
                 cost = cost + self.terminal_weight * self.w.beta * (Qs[-1] / Qn) ** 2
-            cost.backward()
+            z.grad, = torch.autograd.grad(cost, z)
             opt.step()
         with torch.no_grad():
             self.z = torch.cat([z.detach(), self.z[H:]]) if H < self.H else z.detach().clone()

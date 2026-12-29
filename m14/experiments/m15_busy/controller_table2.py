@@ -198,6 +198,9 @@ def aggregate():
             + np.full(3, archive["initial_data_summed_compute_seconds"] / 3600),
             result[name]["hours"]["per_seed"],
         )
+    mpc = read(REPO / "m14/runs/m15_mpc/summary.json")
+    assert mpc["solve_seconds"]["decisions"] == 378 * 120
+    add("Surrogate-MPC", mpc["model_costs"], mpc["seed_metrics"])
     return result
 
 
@@ -218,7 +221,8 @@ NOTES = [
     "TTS is full-episode total time spent in vehicle-hours. Queues count ramp vehicles. Max queue is the mean of the one-second peak from each episode.",
     "Costs are means per policy seed and exclude final testing. The 0.8 meter was selected in a 132-run sweep. The 944-episode mean corresponds to 962, 908 and 962 runs.",
     "Surrogate costs include the shared 692 initial runs. Direct PPO hours sum simulator training and validation episode times and exclude gradient updates.",
-    "The congestion-augmented DeepONet was tested with a frozen policy. Three-lane controller scores for a PPO policy trained on that update, ALINEA, PI-ALINEA and surrogate MPC are pending.",
+    "MPC uses the final DeepONet ensembles and a 10-minute horizon with known demand. Its cost covers inherited data and plant fitting. Online planning time is reported separately.",
+    "The congestion-augmented DeepONet was tested with a frozen policy. A PPO policy trained on that update, ALINEA and PI-ALINEA remain unevaluated here.",
 ]
 
 
@@ -230,8 +234,8 @@ def export():
 \centering
 \caption{Three-lane M15 controller comparison in microscopic SUMO.}
 \label{tab:m15_controller_comparison}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l*{8}{c}@{}}
 \hline
@@ -242,13 +246,14 @@ Method & \multicolumn{3}{c}{In-distribution} & \multicolumn{3}{c}{Out-of-distrib
 \hline
 """
     body = []
+    best = {split: min(result, key=lambda n: result[n][split]["tts"]["mean"]) for split in ("test", "ood")}
     for name, row in result.items():
         vals = cells(row)
         if name.startswith("Direct SUMO-PPO (matched)") or name == "Calibrated CTM-PPO":
             body.append(r"\hline")
-        texvals = ["$" + s.replace(" ± ", r"\,\pm\,") + "$" for s in vals]
-        if name == "DeepONet-PPO":
-            for j in (0, 3):
+        texvals = ["$" + s.replace(" ± ", r"\pm ") + "$" for s in vals]
+        for j, split in ((0, "test"), (3, "ood")):
+            if name == best[split]:
                 texvals[j] = r"$\mathbf{" + texvals[j][1:-1] + "}$"
         body.append(" & ".join([name, *texvals]) + r" \\")
     notes = " ".join(NOTES).replace(" ± ", r" $\pm$ ")
@@ -277,7 +282,7 @@ Method & \multicolumn{3}{c}{In-distribution} & \multicolumn{3}{c}{Out-of-distrib
         + "\n".join(md)
         + "\n\n"
         + "\n\n".join(NOTES)
-        + "\n\nThe prescribed closed and half-open meters were scored on 252 additional SUMO episodes. All reported held-out runs had zero teleports. Direct PPO used 800 training plus 162 validation runs at the matched budget and 1,000 training plus 216 validation runs at the standard budget.\n\n[Raw aggregation by training seed](../m14/runs/m15_table2/table.json) · [Reproduction script](../m14/experiments/m15_busy/controller_table2.py) · [ACC manuscript table](../paper/root.tex#L759)\n"
+        + "\n\nThe prescribed closed and half-open meters were scored on 252 additional SUMO episodes. Direct PPO used 800 training plus 162 validation runs at the matched budget and 1,000 training plus 216 validation runs at the standard budget.\n\n[Three-lane MPC evaluation and online timing](m15_mpc_progress.md) · [Raw aggregation by training seed](../m14/runs/m15_table2/table.json) · [Reproduction script](../m14/experiments/m15_busy/controller_table2.py) · [ACC manuscript table](../paper/root.tex#L759)\n"
     )
     print("\n".join(md))
 
@@ -290,6 +295,7 @@ def render_pdf():
     from reportlab.pdfgen.canvas import Canvas
 
     result = read(OUT / "table.json")
+    best = {split: min(result, key=lambda n: result[n][split]["tts"]["mean"]) for split in ("test", "ood")}
     width, height = 1060, 580
     c = Canvas(str(BASE.with_suffix(".pdf")), pagesize=(width, height))
     c.setTitle("Three-lane M15 controller comparison in microscopic SUMO")
@@ -350,13 +356,13 @@ def render_pdf():
         for j, s in enumerate(cells(row), 1):
             font = (
                 "Helvetica-Bold"
-                if j in (1, 4) and name == "DeepONet-PPO"
+                if (j == 1 and name == best["test"]) or (j == 4 and name == best["ood"])
                 else "Helvetica"
             )
             c.setFont(font, 10.5)
             assert stringWidth(s, font, 10.5) < widths[j] - 4
             c.drawCentredString(middle[j], y, s)
-        y -= 22
+        y -= 20
     c.setStrokeColor(ink)
     c.line(bounds[0], y + 12, bounds[-1], y + 12)
     y -= 9

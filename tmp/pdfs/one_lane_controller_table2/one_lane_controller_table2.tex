@@ -1,0 +1,38 @@
+\begin{table*}[t]
+\centering
+\caption{Controller comparison on the one-lane ACC varied-profile SUMO benchmark.}
+\label{tab:one_lane_expanded}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l*{8}{c}@{}}
+\hline
+Controller & \multicolumn{3}{c}{In-distribution} & \multicolumn{3}{c}{Out-of-distribution} & \multicolumn{2}{c}{Training cost} \\
+\cline{2-4}\cline{5-7}\cline{8-9}
+& TTS & Mean queue & Max queue & TTS & Mean queue & Max queue & SUMO runs & Compute \\
+& (veh h) & (veh) & (veh) & (veh h) & (veh) & (veh) & (episodes) & (h) \\
+\hline
+Constant u = 0 & $259.21$ & $232.05$ & $456.50$ & $262.35$ & $229.66$ & $435.08$ & $0$ & $0.0$ \\
+Constant u = 0.4 (tuned) & $74.27$ & $27.27$ & $57.57$ & $98.40$ & $20.52$ & $51.00$ & $396$ & $2.1$ \\
+Constant u = 0.5 & $77.09$ & $10.50$ & $25.70$ & $92.12$ & $5.94$ & $26.33$ & $0$ & $0.0$ \\
+Constant u = 1 & $82.09$ & $0.13$ & $1.00$ & $93.36$ & $0.12$ & $1.00$ & $0$ & $0.0$ \\
+ALINEA & $51.39$ & $20.74$ & $54.67$ & $56.49$ & $18.43$ & $54.22$ & $666$ & $3.8$ \\
+PI-ALINEA & $47.34$ & $18.02$ & $47.20$ & $53.19$ & $18.15$ & $52.64$ & $882$ & $4.9$ \\
+\hline
+Direct SUMO-PPO (1,000) & $58.19\,\pm\,10.22$ & $26.23\,\pm\,7.70$ & $60.97\,\pm\,17.10$ & $69.36\,\pm\,15.42$ & $23.69\,\pm\,6.57$ & $62.20\,\pm\,13.02$ & $1{,}215$ & $5.4$ \\
+Direct SUMO-PPO (1,200) & $53.47\,\pm\,10.92$ & $21.84\,\pm\,6.26$ & $53.59\,\pm\,17.29$ & $60.64\,\pm\,15.46$ & $19.37\,\pm\,4.14$ & $54.26\,\pm\,8.46$ & $1{,}469$ & $6.6$ \\
+\hline
+Calibrated CTM-PPO & $66.57\,\pm\,2.02$ & $27.88\,\pm\,1.38$ & $65.75\,\pm\,2.48$ & $87.68\,\pm\,5.18$ & $24.80\,\pm\,0.99$ & $62.92\,\pm\,1.56$ & $926$ & $6.5$ \\
+DeepONet-PPO, no aggregation & $53.33\,\pm\,2.93$ & $24.58\,\pm\,2.86$ & $53.61\,\pm\,4.31$ & $55.86\,\pm\,1.49$ & $21.36\,\pm\,1.72$ & $56.52\,\pm\,2.30$ & $692$ & $4.2$ \\
+DeepONet-PPO & $44.10\,\pm\,2.61$ & $14.47\,\pm\,2.02$ & $38.19\,\pm\,6.32$ & $49.82\,\pm\,2.23$ & $14.66\,\pm\,1.46$ & $41.07\,\pm\,1.89$ & $944$ & $5.9^{*}$ \\
+MLP-PPO & $45.15\,\pm\,3.14$ & $15.91\,\pm\,3.08$ & $41.36\,\pm\,5.04$ & $53.24\,\pm\,3.36$ & $18.18\,\pm\,3.10$ & $50.25\,\pm\,7.77$ & $944$ & $3.6$ \\
+Compact FNO-PPO & $65.37\,\pm\,2.46$ & $28.76\,\pm\,2.12$ & $73.30\,\pm\,5.84$ & $76.24\,\pm\,7.16$ & $27.79\,\pm\,2.51$ & $69.79\,\pm\,6.14$ & $908$ & $3.6$ \\
+Hybrid CTM-PPO & $67.01\,\pm\,5.00$ & $26.95\,\pm\,4.43$ & $63.00\,\pm\,12.51$ & $87.45\,\pm\,6.50$ & $25.73\,\pm\,8.32$ & $66.77\,\pm\,18.24$ & $854$ & $3.5$ \\
+GRU-direct-PPO & $\mathbf{42.80\,\pm\,0.20}$ & $13.70\,\pm\,0.16$ & $35.48\,\pm\,0.23$ & $\mathbf{47.43\,\pm\,0.61}$ & $12.78\,\pm\,0.53$ & $38.50\,\pm\,0.46$ & $908$ & $5.1$ \\
+\hline
+Surrogate-MPC (submitted) & $86.48\,\pm\,0.68$ & $1.79\,\pm\,0.26$ & $14.08\,\pm\,0.59$ & $91.43\,\pm\,2.05$ & $2.46\,\pm\,0.14$ & $20.47\,\pm\,0.21$ & $944$ & $5.6$ \\
+Full-horizon MPC, free actions & $70.92\,\pm\,6.25$ & $11.90\,\pm\,0.26$ & $35.74\,\pm\,0.96$ & $78.38\,\pm\,9.74$ & $14.15\,\pm\,1.10$ & $46.32\,\pm\,2.28$ & $944^{\dagger}$ & $5.6^{\dagger}$ \\
+Full-horizon MPC, six blocks & $47.03\,\pm\,0.32$ & $13.23\,\pm\,0.03$ & $34.14\,\pm\,0.10$ & $54.88\,\pm\,0.45$ & $16.33\,\pm\,0.65$ & $47.94\,\pm\,1.22$ & $944^{\dagger}$ & $5.6^{\dagger}$ \\
+\hline\end{tabular*}
+\parbox{\textwidth}{\scriptsize TTS is total time spent in vehicle-hours. Ramp queues are in vehicles. Max queue is the mean of the peak queue in each episode, using one-second samples. Each trained method uses three policy or ensemble seeds, each scored on 90 ID and 36 OOD episodes. Entries show the mean $\pm$ sample SD across the three seed means. SUMO episodes and summed compute hours are per-seed means and exclude final tests. Direct-PPO labels give training episodes before validation. Compute spans different hardware. $^{*}$ The submitted table gives DeepONet-PPO 5.9 h. The archived run ledger gives 6.77 h. Calibrated CTM uses the submitted extension accounting. $^{\dagger}$ The later MPC variants reuse the submitted ensembles. These costs cover the inherited models only. Additional planner-development cost was not separately totaled. Online solves averaged 1.09 s per action.}
+\end{table*}

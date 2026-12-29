@@ -19,3 +19,26 @@ To reproduce the figure from the archived run, execute the following command fro
 ```
 
 [Plot and replay code](../m14/experiments/m15_busy/plot_field_demo.py) · [Three-lane policy comparison](m15_busy_surrogate_baselines_progress.md)
+
+## Single-row ACC illustration for the sustained-congestion study
+
+[Congestion-trained DeepONet PNG](../output/pdf/m15_deeponet_demo_augmented.png) · [PDF](../output/pdf/m15_deeponet_demo_augmented.pdf) · [Original DeepONet on the same run](../output/pdf/m15_deeponet_demo_original.pdf)
+
+Both versions follow the supplied 2550 × 625 pixel reference. The four panels show mainline and ramp inputs, SUMO density, boundary-only DeepONet density, and aggregate exit flow. Both heatmaps and both model versions share a 0–55 veh/km/lane scale. The dashed line marks the merge at 1,300 m.
+
+The selected blind episode is `blind_0173`, demand profile 6300362 and traffic seed 6300495. Among the 47 scheduled-meter episodes with a sustained queue, this run had the median measured duration of 33.0 minutes. Ties were resolved by episode name before calculating model errors. It is an open-loop meter example. Predictions use only the recorded mainline demand and admitted ramp flow. The original five-member seed-0 ensemble is from round 3. The congestion-trained figure uses the development-selected augmented checkpoint with the 75% trained / 25% original density blend.
+
+| Quantity | SUMO | Original DeepONet | Congestion-trained DeepONet |
+|---|---:|---:|---:|
+| Peak density (veh/km/lane) | 50.07 | 44.10 | 43.60 |
+| Sustained congestion duration (min) | 33.0 | 32.5 | 32.5 |
+| Density relative L2 error | — | 24.99% | 22.91% |
+| Exit-flow relative L2 error | — | 4.39% | 4.39% |
+
+The run has 19 detectors and 120 half-minute intervals. The models' exit-flow predictions agreed at every interval, and all three measured or predicted durations matched the archived evaluation. Rebuild both figures with `.venv-traffic-rl/bin/python m14/experiments/m15_busy/plot_single_field_demo.py`. [Plot source](../m14/experiments/m15_busy/plot_single_field_demo.py) · [Full held-out study](m15_queue_duration_progress.md)
+
+## Second single-row example with recovery
+
+[Congestion-trained DeepONet PNG](../output/pdf/m15_deeponet_demo_augmented_recovery.png) · [PDF](../output/pdf/m15_deeponet_demo_augmented_recovery.pdf) · [Original DeepONet on the same run](../output/pdf/m15_deeponet_demo_original_recovery.pdf)
+
+Episode `blind_0103` uses demand profile 6300212 and traffic seed 6300345. It had the median SUMO sustained duration among 21 other held-out scheduled-meter runs with a sustained queue and all detectors at or below the breakdown threshold during the final five minutes. The selection used SUMO observations alone. SUMO recorded 21.5 minutes of sustained congestion. The congestion-trained model predicted 26.5 minutes, covering all 21.5 observed minutes. Its density and exit-flow relative L2 errors were 29.61% and 5.77%. The original ensemble predicted 27.5 minutes, with 30.50% density error and the same exit flow. The single-row PNG and PDF exports for both episodes now show numeric density colorbars without unit titles.
